@@ -164,7 +164,7 @@ tbody tr.selected td{background:var(--note-bg)}
             <option value="">كل الحالات</option>
             <option value="submitted">تم تقديم الطلب</option>
             <option value="reviewing">جاري المراجعة والبحث</option>
-            <option value="completed">اكتملت المراجعة</option>
+            <option value="confirmed">أكّد العميل الحجز</option><option value="completed">اكتملت المراجعة</option>
           </select>
         </label>
         <label>بحث (اسم، رمز، جوال/بريد، باقة)
@@ -196,6 +196,7 @@ tbody tr.selected td{background:var(--note-bg)}
               <option value="submitted">تم تقديم الطلب</option>
               <option value="reviewing">جاري المراجعة والبحث في التواريخ</option>
               <option value="completed">اكتملت المراجعة — النتيجة جاهزة للعميل</option>
+              <option value="confirmed">أكّد العميل الحجز</option>
             </select>
           </label>
           <label>العملة
@@ -231,7 +232,7 @@ tbody tr.selected td{background:var(--note-bg)}
 <script>
 "use strict";
 const OWNER_EMAIL="yasenos12@gmail.com";
-const STATUS_LABEL={submitted:"تم تقديم الطلب",reviewing:"جاري المراجعة والبحث",completed:"اكتملت المراجعة"};
+const STATUS_LABEL={submitted:"تم تقديم الطلب",reviewing:"جاري المراجعة والبحث",completed:"اكتملت المراجعة",confirmed:"أكّد العميل الحجز"};
 const cfg=window.APP_CONFIG||{};
 /* التقاط رابط الاستعادة قبل أن يستهلكه عميل Supabase من الـhash */
 const hashParams=new URLSearchParams((location.hash||"").replace(/^#/,""));
@@ -285,7 +286,7 @@ function renderStats(){
   const count=s=>requests.filter(r=>(r.data.status||"submitted")===s).length;
   $("stats").innerHTML=
     [["كل الطلبات",requests.length],["جديدة",count("submitted")],
-     ["قيد المراجعة",count("reviewing")],["مكتملة",count("completed")]]
+     ["قيد المراجعة",count("reviewing")],["مكتملة",count("completed")],["حجوزات مؤكدة",count("confirmed")]]
     .map(([label,n])=>`<div class="stat"><small>${label}</small><b>${n}</b></div>`).join("");
 }
 function renderRows(){

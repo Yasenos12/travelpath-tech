@@ -364,7 +364,7 @@ section[id],.hero[id]{scroll-margin-top:88px}
 }
 
 /* ===== خطوات الطلب والتتبع ===== */
-.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 6px;counter-reset:step}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0 6px;counter-reset:step}
 .steps li{position:relative;text-align:center;padding:18px 12px 14px;border:1.5px solid var(--line);
  border-radius:16px;background:var(--note-bg);color:var(--muted);font-size:16.5px;line-height:1.75}
 .steps li::before{counter-increment:step;content:counter(step);display:grid;place-items:center;
@@ -915,6 +915,13 @@ const I18N_EN={
 "تم تقديم الطلب":"Request submitted",
 "جاري المراجعة والبحث في التواريخ التي اخترتها":"Reviewing and searching your chosen dates",
 "نعود إليك بالتفاصيل ومتوسط السعر":"We come back to you with the details and average price",
+"تأكيد الحجز":"Confirm booking",
+"أكّد الحجز بهذا المتوسط":"Confirm booking at this average",
+"جارٍ تأكيد الحجز…":"Confirming your booking…",
+"تم تأكيد حجزك ✓":"Your booking is confirmed ✓",
+"استلمنا تأكيدك، وسنتواصل معك على جوالك أو بريدك لإتمام الحجز والدفع وتثبيت السعر النهائي. احتفظ برقم المتابعة.":"We received your confirmation and will contact you on your mobile or email to complete the booking, payment, and final price. Keep your tracking code.",
+"تعذّر تأكيد الحجز الآن. حاول مرة أخرى بعد قليل.":"Booking confirmation failed right now. Please try again shortly.",
+"إن ناسبك هذا المتوسط، أكّد الحجز وسنتواصل معك لإتمامه.":"If this average suits you, confirm the booking and we will contact you to complete it.",
 "وصل طلبك بنجاح":"Your request has been received",
 "جارٍ البحث عن أفضل العروض لك":"Searching for the best offers for you",
 "الرجاء الانتظار لحظات":"Please wait a few moments",
@@ -957,7 +964,7 @@ const PACKAGE_EN={
 };
 let currentLang=document.documentElement.lang==="en"?"en":"ar";
 let currentTheme=document.documentElement.dataset.theme==="dark"?"dark":"light";
-let lastSoonId=null,lastFormMsg=null,lastSuccess=null,lastTrack=null;
+let lastSoonId=null,lastFormMsg=null,lastSuccess=null,lastTrack=null,lastTrackContact="";
 let updateHeroDots=()=>{},refreshLightbox=()=>{};
 const t=s=>currentLang==="en"?(I18N_EN[s]??s):s;
 const textOriginals=new Map(),attrOriginals=[];
@@ -1134,14 +1141,15 @@ const sb=(window.supabase&&cfg.SUPABASE_URL&&cfg.SUPABASE_ANON_KEY)
 /* ===== الطلبات: رمز متابعة، خطوات، وتتبع ===== */
 const REQUEST_STEPS=["تم تقديم الطلب",
   "جاري المراجعة والبحث في التواريخ التي اخترتها",
-  "نعود إليك بالتفاصيل ومتوسط السعر"];
+  "نعود إليك بالتفاصيل ومتوسط السعر",
+  "تأكيد الحجز"];
 function stepIndex(status){
-  return status==="completed"?2:status==="reviewing"?1:0;
+  return status==="confirmed"?3:status==="completed"?2:status==="reviewing"?1:0;
 }
 function stepsHtml(status){
   const cur=stepIndex(status);
   return `<ol class="steps">${REQUEST_STEPS.map((label,i)=>{
-    const cls=status==="completed"?(i<=cur?"done":""):(i<cur?"done":i===cur?"current":"");
+    const cls=status==="confirmed"?(i<=cur?"done":""):(i<cur?"done":i===cur?"current":"");
     const aria=i===cur?' aria-current="step"':"";
     return `<li class="${cls}"${aria}>${esc(t(label))}</li>`;}).join("")}</ol>`;
 }
@@ -1186,7 +1194,7 @@ function fmtMoney(v,currency){
 }
 function resultHtml(data){
   const r=data&&data.result;
-  if(data.status!=="completed"||!r)return "";
+  if((data.status!=="completed"&&data.status!=="confirmed")||!r)return "";
   const prices=[];
   if(r.avgPerNight!==null&&r.avgPerNight!==undefined&&r.avgPerNight!=="")
     prices.push(`<div class="rp"><small>${esc(t("متوسط السعر لليلة"))}</small><b>${esc(fmtMoney(r.avgPerNight,r.currency))}</b></div>`);
@@ -1202,6 +1210,11 @@ function resultHtml(data){
     ${r.summary?`<p>${esc(r.summary)}</p>`:""}
     ${includes.length?`<p><b>${esc(t("ما يشمله العرض"))}:</b></p><ul>${includes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
     <p class="note">${esc(t("هذه متوسطات تقريبية من عروض متاحة لتواريخك، دون تحديد فندق بعينه، وتُؤكد عند الحجز."))}</p>
+    ${data.status==="confirmed"
+      ?`<h3 style="margin-top:16px">${esc(t("تم تأكيد حجزك ✓"))}</h3><p>${esc(t("استلمنا تأكيدك، وسنتواصل معك على جوالك أو بريدك لإتمام الحجز والدفع وتثبيت السعر النهائي. احتفظ برقم المتابعة."))}</p>`
+      :`<p style="margin-top:16px">${esc(t("إن ناسبك هذا المتوسط، أكّد الحجز وسنتواصل معك لإتمامه."))}</p>
+        <button type="button" class="btn" id="confirmBtn" style="margin-top:8px">${esc(t("أكّد الحجز بهذا المتوسط"))}</button>
+        <p class="note" id="confirmMsg" style="display:none"></p>`}
   </div>`;
 }
 function renderTrack(data){
@@ -1217,6 +1230,16 @@ function renderTrack(data){
   box.innerHTML=`${meta.length?`<div class="track-meta">${meta.join("")}</div>`:""}
     ${stepsHtml(data.status)}${resultHtml(data)}`;
   box.classList.add("show");
+  const cb=document.getElementById("confirmBtn");
+  if(cb)cb.addEventListener("click",async()=>{
+    cb.disabled=true;cb.textContent=t("جارٍ تأكيد الحجز…");
+    let ok=false;
+    if(sb){try{const res=await sb.rpc("confirm_request",{p_code:data.code,p_contact:lastTrackContact});
+      ok=!res.error&&res.data&&res.data.ok;}catch(e){}}
+    if(ok){data.status="confirmed";renderTrack(data);}
+    else{cb.disabled=false;cb.textContent=t("أكّد الحجز بهذا المتوسط");
+      const m=document.getElementById("confirmMsg");if(m){m.style.display="block";m.textContent=t("تعذّر تأكيد الحجز الآن. حاول مرة أخرى بعد قليل.");}}
+  });
 }
 
 /* نموذج طلب الباقة */
@@ -1283,6 +1306,7 @@ document.getElementById("requestForm").addEventListener("submit",async ev=>{
     if(failed){msg.className="err";msg.textContent=t("تعذّر الاستعلام الآن. حاول مرة أخرى بعد قليل.");return;}
     if(!data){msg.className="err";
       msg.textContent=t("لم نجد طلباً بهذا الرمز والجوال/البريد. تأكد من الرمز ومن بيانات التواصل كما كتبتها في الطلب.");return;}
+    lastTrackContact=contact;
     renderTrack(data);
   });
 })();
