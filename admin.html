@@ -8,7 +8,29 @@
 <title>TravelPath — لوحة طلبات الباقات</title>
 <script>(function(){try{var t=localStorage.getItem("travelpath-theme");
 if(t!=="dark"&&t!=="light")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
-document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();
+/* إرسال بريد الحجز للعميل */
+(function(){
+  const ta=$("payInstructions");
+  try{ta.value=localStorage.getItem("travelpath-pay-instructions")||"";}catch(e){}
+  ta.addEventListener("change",()=>{try{localStorage.setItem("travelpath-pay-instructions",ta.value);}catch(e){}});
+  async function sendMail(kind){
+    const row=requests.find(r=>r.id===selectedId);if(!row||!sb)return;
+    const d=row.data||{};
+    if(!d.email){showMsg("mailMsg","لا يوجد بريد إلكتروني لهذا العميل في الطلب.");return;}
+    const btn=$(kind==="invoice"?"sendInvoiceBtn":"sendPayBtn");
+    btn.disabled=true;const old=btn.textContent;btn.textContent="جارٍ الإرسال…";
+    try{
+      const{data,error}=await sb.functions.invoke("send-booking-email",{body:{kind,requestId:row.id,payInstructions:ta.value.trim()}});
+      if(error||!data||!data.ok)throw new Error((data&&data.error)||(error&&error.message)||"failed");
+      showMsg("mailMsg","أُرسل البريد إلى "+d.email+" من bookings@travelpath.tech ✓","ok");
+    }catch(e){showMsg("mailMsg","تعذّر الإرسال: "+e.message);}
+    btn.disabled=false;btn.textContent=old;
+  }
+  $("sendPayBtn").addEventListener("click",()=>sendMail("payment"));
+  $("sendInvoiceBtn").addEventListener("click",()=>sendMail("invoice"));
+})();
+</script>
 <style>
 :root{color-scheme:light;
   --ink:#1e2b24;--muted:#5c6d62;--ivory:#faf6ec;--paper:#fffdf7;
@@ -189,6 +211,16 @@ tbody tr.selected td{background:var(--note-bg)}
         <div class="details" id="editorDetails"></div>
         <p class="muted" id="editorNotes"></p>
         <div id="autoReport" style="margin-top:14px"></div>
+        <div style="margin-top:16px;border:1.5px solid var(--line,#ddd);border-radius:16px;padding:16px">
+          <h3 style="margin:0 0 8px">إرسال بريد للعميل من bookings@travelpath.tech</h3>
+          <label style="display:block;margin-bottom:10px">طريقة الدفع (تُحفظ في متصفحك وتُرفق في بريد الدفع)
+            <textarea id="payInstructions" rows="3" style="width:100%" placeholder="مثال: حوّل المبلغ إلى حساب … IBAN … باسم … ثم أرسل الإيصال رداً على هذا البريد"></textarea></label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn" id="sendPayBtn">إرسال طريقة الدفع</button>
+            <button type="button" class="btn ghost" id="sendInvoiceBtn">إرسال الفاتورة</button>
+          </div>
+          <div class="msg" id="mailMsg" role="status"></div>
+        </div>
         <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">تعديل يدوي (اختياري — النتيجة تُكتب تلقائياً)</summary>
         <form class="grid" id="editorForm" style="margin-top:16px">
           <label>حالة الطلب
