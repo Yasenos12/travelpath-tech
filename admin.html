@@ -9,27 +9,6 @@
 <script>(function(){try{var t=localStorage.getItem("travelpath-theme");
 if(t!=="dark"&&t!=="light")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
 document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();
-/* إرسال بريد الحجز للعميل */
-(function(){
-  const ta=$("payInstructions");
-  try{ta.value=localStorage.getItem("travelpath-pay-instructions")||"";}catch(e){}
-  ta.addEventListener("change",()=>{try{localStorage.setItem("travelpath-pay-instructions",ta.value);}catch(e){}});
-  async function sendMail(kind){
-    const row=requests.find(r=>r.id===selectedId);if(!row||!sb)return;
-    const d=row.data||{};
-    if(!d.email){showMsg("mailMsg","لا يوجد بريد إلكتروني لهذا العميل في الطلب.");return;}
-    const btn=$(kind==="invoice"?"sendInvoiceBtn":"sendPayBtn");
-    btn.disabled=true;const old=btn.textContent;btn.textContent="جارٍ الإرسال…";
-    try{
-      const{data,error}=await sb.functions.invoke("send-booking-email",{body:{kind,requestId:row.id,payInstructions:ta.value.trim()}});
-      if(error||!data||!data.ok)throw new Error((data&&data.error)||(error&&error.message)||"failed");
-      showMsg("mailMsg","أُرسل البريد إلى "+d.email+" من bookings@travelpath.tech ✓","ok");
-    }catch(e){showMsg("mailMsg","تعذّر الإرسال: "+e.message);}
-    btn.disabled=false;btn.textContent=old;
-  }
-  $("sendPayBtn").addEventListener("click",()=>sendMail("payment"));
-  $("sendInvoiceBtn").addEventListener("click",()=>sendMail("invoice"));
-})();
 </script>
 <style>
 :root{color-scheme:light;
@@ -514,6 +493,27 @@ $("themeBtn").addEventListener("click",()=>{
   syncThemeBtn();
 });
 syncThemeBtn();
+/* إرسال بريد الحجز للعميل */
+(function(){
+  const ta=$("payInstructions");
+  try{ta.value=localStorage.getItem("travelpath-pay-instructions")||"";}catch(e){}
+  ta.addEventListener("change",()=>{try{localStorage.setItem("travelpath-pay-instructions",ta.value);}catch(e){}});
+  async function sendMail(kind){
+    const row=requests.find(r=>r.id===selectedId);if(!row||!sb)return;
+    const d=row.data||{};
+    if(!d.email){showMsg("mailMsg","لا يوجد بريد إلكتروني لهذا العميل في الطلب.");return;}
+    const btn=$(kind==="invoice"?"sendInvoiceBtn":"sendPayBtn");
+    btn.disabled=true;const old=btn.textContent;btn.textContent="جارٍ الإرسال…";
+    try{
+      const{data,error}=await sb.functions.invoke("send-booking-email",{body:{kind,requestId:row.id,payInstructions:ta.value.trim()}});
+      if(error||!data||!data.ok)throw new Error((data&&data.error)||(error&&error.message)||"failed");
+      showMsg("mailMsg","أُرسل البريد إلى "+d.email+" من bookings@travelpath.tech ✓","ok");
+    }catch(e){showMsg("mailMsg","تعذّر الإرسال: "+e.message);}
+    btn.disabled=false;btn.textContent=old;
+  }
+  $("sendPayBtn").addEventListener("click",()=>sendMail("payment"));
+  $("sendInvoiceBtn").addEventListener("click",()=>sendMail("invoice"));
+})();
 </script>
 </body>
 </html>
