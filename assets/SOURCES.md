@@ -1,0 +1,75 @@
+# مصادر صور موقع TravelPath
+
+كل الصور من Wikimedia Commons برخص حرة. عُدّلت بالقصّ وتغيير الحجم والضغط لعرض الويب، والإسناد والرخصة لكل صورة أدناه وفي تذييل الموقع.
+
+## makkah-hero.jpg — خلفية الواجهة الرئيسية
+
+- الملف الأصلي: [The Kaaba during Hajj - edited.jpg](https://commons.wikimedia.org/wiki/File:The_Kaaba_during_Hajj_-_edited.jpg)
+- المصور: Adli Wahid، بتعديلات طفيفة من Basile Morin
+- الرخصة: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- النسخة في الموقع: 1200×700 بكسل، 281 KB، مقصوصة ومضغوطة من الأصل
+
+## makkah.jpg — بطاقة وجهة مكة المكرمة
+
+- الملف الأصلي: [The Kaaba during Hajj - edited.jpg](https://commons.wikimedia.org/wiki/File:The_Kaaba_during_Hajj_-_edited.jpg)
+- المصور: Adli Wahid، بتعديلات طفيفة من Basile Morin
+- الرخصة: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- النسخة في الموقع: 800×520 بكسل، 176 KB، مقصوصة ومضغوطة من الأصل
+
+## makkah-packages.jpg — لافتة قسم الباقات
+
+- الملف الأصلي: [Door of the Holy Kaaba and Maqam Ibrahim in the Grand Mosque, Makkah (2025).jpg](https://commons.wikimedia.org/wiki/File:Door_of_the_Holy_Kaaba_and_Maqam_Ibrahim_in_the_Grand_Mosque,_Makkah_(2025).jpg)
+- المصور: Saudi press Agency (SPA)
+- الرخصة: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- النسخة في الموقع: 1200×440 بكسل، 160 KB، مقصوصة ومضغوطة من الأصل
+
+## makkah-stay.jpg — لافتة قسم السكن
+
+- الملف الأصلي: [Makkah-Panorama-2011.jpg](https://commons.wikimedia.org/wiki/File:Makkah-Panorama-2011.jpg)
+- المصور: Wurzelgnohm
+- الرخصة: [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- النسخة في الموقع: 1200×440 بكسل، 149 KB، مقصوصة ومضغوطة من الأصل
+
+## madinah.jpg — بطاقة وجهة المدينة المنورة
+
+- الملف الأصلي: [Wide shot of the Green Dome at The Prophet's Mosque (Al Masjid-e-Nabawi).jpg](https://commons.wikimedia.org/wiki/File:Wide_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_(Al_Masjid-e-Nabawi).jpg)
+- المصور: TheHadiRahim
+- الرخصة: [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- النسخة في الموقع: 800×520 بكسل، 52 KB، مقصوصة ومضغوطة من الأصل
+
+## jeddah.jpg — بطاقة وجهة جدة
+
+- الملف الأصلي: [King Fahd's Fountain 2.jpg](https://commons.wikimedia.org/wiki/File:King_Fahd%27s_Fountain_2.jpg)
+- المصور: Tahir mq
+- الرخصة: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- النسخة في الموقع: 800×520 بكسل، 32 KB، مقصوصة ومضغوطة من الأصل
+
+## riyadh.jpg — بطاقة وجهة الرياض
+
+- الملف الأصلي: [Kingdom Centre, Riyadh (6129688934).jpg](https://commons.wikimedia.org/wiki/File:Kingdom_Centre,_Riyadh_(6129688934).jpg)
+- المصور: Wajahat Mahmood from Perth, Australia
+- الرخصة: [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- النسخة في الموقع: 800×520 بكسل، 55 KB، مقصوصة ومضغوطة من الأصل
+
+## alula.jpg — بطاقة وجهة العلا
+
+- الملف الأصلي: [Qasr al-Farid, a 1st-century AD Nabatean unfinished tomb carved into a giant boulder in Hegra (Mada'in Salih), the kingdom's second Nabatean capital after Petra, Saudi Arabia - 53535193945.jpg](https://commons.wikimedia.org/wiki/File:Qasr_al-Farid,_a_1st-century_AD_Nabatean_unfinished_tomb_carved_into_a_giant_boulder_in_Hegra_(Mada%27in_Salih),_the_kingdom%27s_second_Nabatean_capital_after_Petra,_Saudi_Arabia_-_53535193945.jpg)
+- المصور: Following Hadrian
+- الرخصة: [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- النسخة في الموقع: 800×520 بكسل، 72 KB، مقصوصة ومضغوطة من الأصل
+
+## taif-al-hada.jpg — بطاقة وجهة الطائف (طريق الهدا قرب التلفريك)
+
+- الملف الأصلي: [Al-Hada mountain road, al-Taif, Saudi Arabia (1).jpg](https://commons.wikimedia.org/wiki/File:Al-Hada_mountain_road,_al-Taif,_Saudi_Arabia_(1).jpg)
+- المصور: Richard Mortel
+- الرخصة: [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- النسخة في الموقع: 800×520 بكسل، 89 KB، مقصوصة ومضغوطة من الأصل
+
+## haramain-train.jpg — لافتة قسم التنقل من المطار
+
+- الملف الأصلي: [قطار الحرمين الشريفين.jpg](https://commons.wikimedia.org/wiki/File:%D9%82%D8%B7%D8%A7%D8%B1_%D8%A7%D9%84%D8%AD%D8%B1%D9%85%D9%8A%D9%86_%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D9%81%D9%8A%D9%86.jpg)
+- المصور: Glory20
+- الرخصة: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- النسخة في الموقع: 1200×440 بكسل، 92 KB، مقصوصة ومضغوطة من الأصل
+
+ملاحظة: بحثنا في Wikimedia Commons عن صورة لعربات تلفريك الهدا بالطائف فلم نجد صورة حرة تظهر العربات؛ الصورة المتاحة باسم محطة التلفريك تُظهر مسبح المنتجع لا التلفريك، فاستخدمنا صورة طريق الهدا الجبلي المؤدي إلى التلفريك بدلاً منها، بوصف دقيق في النص البديل.
