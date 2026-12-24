@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" id="themeColor" content="#083b2b">
 <script>(function(){try{var t=localStorage.getItem("travelpath-theme");
 if(t!=="dark"&&t!=="light")t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
@@ -266,6 +266,102 @@ section.photo-sec>.wrap{position:relative;z-index:1}
 .lb-close{top:20px;inset-inline-end:20px;transform:none}
 @media(max-width:640px){.lb-btn{width:44px;height:44px;font-size:22px}.photo-item img{height:190px}}
 @media(prefers-reduced-motion:reduce){.hero-slide{transition:none;animation:none!important;transform:none}}
+/* ===== تهيئة الجوال ===== */
+html,body{overflow-x:clip}
+img,svg{max-width:100%}
+a,button,input,select,textarea,.dest-card,.photo-item{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+section[id],.hero[id]{scroll-margin-top:88px}
+.tablewrap{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+@media(max-width:760px){
+  .wrap{padding:0 16px}
+  section[id]{scroll-margin-top:118px}
+  /* الترويسة: شعار وأزرار في سطر، والروابط شريط منزلق أفقياً */
+  .nav{gap:8px 10px;padding:8px 0 0}
+  .logo{gap:9px;min-height:44px}
+  .logo-mark{width:38px;height:38px}
+  .logo-text{font-size:22px}
+  .logo-text small{font-size:12.5px}
+  .header-controls{margin-inline-start:auto}
+  .ctl-btn{min-width:44px;min-height:44px;justify-content:center;padding:4px 14px}
+  nav.links{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;
+    padding:2px 2px 10px;margin:0 -16px;padding-inline:16px;font-size:16.5px}
+  nav.links::-webkit-scrollbar{display:none}
+  nav.links a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;white-space:nowrap}
+  /* الواجهة */
+  .hero{min-height:0}
+  .hero-grid{gap:26px;padding:38px 16px 58px}
+  .hero h1{font-size:clamp(31px,9vw,38px);line-height:1.5;margin:14px 0 8px}
+  .hero p{font-size:18.5px;margin-bottom:22px}
+  .hero-kicker{font-size:15px;padding:4px 14px;max-width:100%;text-align:center}
+  body{overflow-wrap:break-word}
+  .hero-card .brandline{gap:10px}
+  footer .fbrand{max-width:100%}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:10px 20px;text-align:center}
+  .hero-card{padding:20px 18px 16px;border-radius:20px}
+  .hero-card .brandline .name{font-size:25px}
+  .hero-slide.active{animation:none;transform:scale(1.04)}
+  .hero-dots{bottom:10px;gap:2px}
+  .hero-dots button{width:30px;height:44px;background:transparent;border:none;position:relative}
+  .hero-dots button::after{content:"";position:absolute;top:50%;inset-inline-start:50%;
+    transform:translate(50%,-50%);width:11px;height:11px;border-radius:999px;
+    border:1px solid rgba(243,231,200,.8);background:rgba(250,246,236,.35);transition:.3s}
+  [dir="ltr"] .hero-dots button::after{transform:translate(-50%,-50%)}
+  .hero-dots button.active{width:44px;background:transparent}
+  .hero-dots button.active::after{width:28px;background:var(--gold);border-color:var(--gold)}
+  /* الأقسام والبطاقات */
+  section{padding:44px 0 4px}
+  .sec-head{margin-bottom:24px}
+  h2.sec{font-size:clamp(27px,7.6vw,34px)}
+  .lead{font-size:18px}
+  .grid{grid-template-columns:1fr;gap:16px}
+  .card{padding:22px 20px}
+  .card:hover,.dest-card:hover{transform:none}
+  .banner{margin-bottom:22px;border-radius:18px}
+  .banner img{height:180px}
+  .banner figcaption{padding:28px 18px 12px;font-size:16.5px}
+  /* الوجهات: عمودان */
+  .dest-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .dest-card .band{height:104px}
+  .dest-card .body{padding:13px 14px 15px}
+  .dest-card h3{font-size:19.5px}
+  .dest-card p{font-size:14.5px;line-height:1.7}
+  .dest-card .badge{font-size:13px;padding:1px 10px;top:9px;inset-inline-start:9px}
+  /* المعرض: عمودان */
+  .photo-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .photo-item img{height:138px}
+  .photo-item figcaption{padding:24px 12px 10px;font-size:14.5px;line-height:1.65}
+  /* جداول المقارنة: تمرير داخل حاويتها فقط */
+  .tablewrap{border-radius:16px}
+  table{min-width:540px;font-size:16px}
+  th{padding:12px 14px;font-size:17px}
+  td{padding:13px 14px}
+  td .mode{gap:9px}
+  td .mode .icon{width:38px;height:38px;border-radius:11px}
+  .note{font-size:15.5px;padding:11px 15px}
+  /* النموذج */
+  form.request{padding:24px 18px;gap:15px;border-radius:20px}
+  form.request input,form.request select,form.request textarea{
+    font-size:16.5px;min-height:52px;padding:12px 14px}
+  form.request input[type="date"]{min-width:0;text-align:start}
+  form.request .btn{width:100%;min-height:56px}
+  /* العارض المكبر */
+  .lightbox{padding:16px 10px calc(16px + env(safe-area-inset-bottom))}
+  .lightbox img{max-width:96vw;max-height:72dvh}
+  .lightbox figcaption{font-size:17.5px}
+  .lb-btn{width:48px;height:48px;font-size:23px}
+  .lb-prev{inset-inline-start:8px}.lb-next{inset-inline-end:8px}
+  .lb-close{top:calc(12px + env(safe-area-inset-top));inset-inline-end:12px}
+  /* التذييل */
+  footer{margin-top:56px}
+  footer .wrap{padding:36px 16px calc(28px + env(safe-area-inset-bottom));flex-direction:column;gap:16px}
+}
+@media(max-width:380px){
+  .dest-card p{display:none}
+  .photo-item img{height:122px}
+  .hero-card .brandline .name{font-size:22px}
+}
 </style>
 </head>
 <body>
@@ -958,7 +1054,19 @@ document.getElementById("requestForm").addEventListener("submit",async ev=>{
     dots[cur].classList.add("active");
   }
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function restart(){if(reduced)return;clearInterval(timer);timer=setInterval(()=>show(cur+1),6000);}
+  /* على الجوال أو اتصال موفر للبيانات: تبديل أبطأ، وإيقاف عند إخفاء الصفحة أو خروج الواجهة من الشاشة */
+  const light=window.matchMedia("(max-width: 760px)").matches||
+    (navigator.connection&&(navigator.connection.saveData||
+      /2g/.test(navigator.connection.effectiveType||"")));
+  const every=light?10000:6000;
+  let heroVisible=true;
+  function restart(){clearInterval(timer);if(reduced)return;
+    timer=setInterval(()=>{if(!document.hidden&&heroVisible)show(cur+1);},every);}
+  if("IntersectionObserver" in window){
+    const hero=document.querySelector(".hero");
+    if(hero)new IntersectionObserver(es=>{heroVisible=es[0].isIntersecting;})
+      .observe(hero);
+  }
   restart();
 })();
 
@@ -989,6 +1097,16 @@ document.getElementById("requestForm").addEventListener("submit",async ev=>{
   document.getElementById("lbPrev").addEventListener("click",()=>step(-1));
   document.getElementById("lbNext").addEventListener("click",()=>step(1));
   box.addEventListener("click",ev=>{if(ev.target===box)close();});
+  /* السحب بالإصبع على الجوال للتنقل بين الصور */
+  let touchX=null;
+  box.addEventListener("touchstart",ev=>{touchX=ev.changedTouches[0].clientX;},{passive:true});
+  box.addEventListener("touchend",ev=>{
+    if(touchX===null)return;
+    const dx=ev.changedTouches[0].clientX-touchX;touchX=null;
+    if(Math.abs(dx)<45)return;
+    const forward=dx<0;
+    step(currentLang==="en"?(forward?1:-1):(forward?-1:1));
+  },{passive:true});
   document.addEventListener("keydown",ev=>{
     if(!box.classList.contains("open"))return;
     if(ev.key==="Escape")close();
