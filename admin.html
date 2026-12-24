@@ -275,6 +275,10 @@ function autoReportHtml(d){
    ${r.avgPerNight!=null?`<div class="price"><small>متوسط الليلة</small><b>${esc(r.avgPerNight)} ${esc(cur)}</b></div>`:""}
    ${r.total!=null?`<div class="price"><small>الإجمالي</small><b>${esc(r.total)} ${esc(cur)}</b></div>`:""}
    ${r.nights?`<div class="price"><small>الليالي</small><b>${esc(r.nights)}</b></div>`:""}
+   ${(()=>{const fee=(r.fee!=null&&r.fee!=="")?Number(r.fee):(r.total!=null?Math.max(50,Math.round(Number(r.total)*0.10*100)/100):null);
+     const grand=(r.grandTotal!=null&&r.grandTotal!=="")?Number(r.grandTotal):(fee!==null&&r.total!=null?Math.round((Number(r.total)+fee)*100)/100:null);
+     return (fee!==null?`<div class="price"><small>رسوم المعالجة ١٠٪ (حد أدنى ٥٠)</small><b>${esc(fee)} ${esc(cur)}</b></div>`:"")
+       +(grand!==null?`<div class="price"><small>المبلغ المستحق</small><b>${esc(grand)} ${esc(cur)}</b></div>`:"");})()}
   </div>
   ${r.distanceNote?`<p><b>المسافة والمشي:</b> ${esc(r.distanceNote)}</p>`:""}
   ${r.summary?`<p><b>الملخص المقدم للعميل:</b> ${esc(r.summary)}</p>`:""}

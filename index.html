@@ -937,6 +937,9 @@ const I18N_EN={
 "تعذّر الاستعلام الآن. حاول مرة أخرى بعد قليل.":"The lookup could not be completed right now. Please try again shortly.",
 "نتيجة المراجعة":"Review Result",
 "متوسط السعر لليلة":"Average price per night","الإجمالي التقريبي":"Approximate total",
+"رسوم المعالجة (١٠٪، بحد أدنى ٥٠ ر.س)":"Processing fee (10%, minimum SAR 50)",
+"المبلغ المستحق":"Amount due",
+"رسوم معالجة":"Processing fee",
 "عدد الليالي":"Nights","ليلة":"nights",
 "المسافة والمشي":"Distance & walking","ما يشمله العرض":"What it includes",
 "هذه متوسطات تقريبية من عروض متاحة لتواريخك، دون تحديد فندق بعينه، وتُؤكد عند الحجز.":"These are approximate averages from offers available for your dates, without naming a specific hotel, and are confirmed at booking.",
@@ -1202,6 +1205,14 @@ function resultHtml(data){
     prices.push(`<div class="rp"><small>${esc(t("الإجمالي التقريبي"))}</small><b>${esc(fmtMoney(r.total,r.currency))}</b></div>`);
   if(r.nights)
     prices.push(`<div class="rp"><small>${esc(t("عدد الليالي"))}</small><b>${esc(r.nights)} ${esc(t("ليلة"))}</b></div>`);
+  const fee=(r.fee!==null&&r.fee!==undefined&&r.fee!=="")?Number(r.fee)
+    :(r.total!==null&&r.total!==undefined&&r.total!==""?Math.max(50,Math.round(Number(r.total)*0.10*100)/100):null);
+  const grand=(r.grandTotal!==null&&r.grandTotal!==undefined&&r.grandTotal!=="")?Number(r.grandTotal)
+    :(fee!==null&&r.total!=null?Math.round((Number(r.total)+fee)*100)/100:null);
+  if(fee!==null&&isFinite(fee))
+    prices.push(`<div class="rp"><small>${esc(t("رسوم المعالجة (١٠٪، بحد أدنى ٥٠ ر.س)"))}</small><b>${esc(fmtMoney(fee,r.currency))}</b></div>`);
+  if(grand!==null&&isFinite(grand))
+    prices.push(`<div class="rp"><small>${esc(t("المبلغ المستحق"))}</small><b>${esc(fmtMoney(grand,r.currency))}</b></div>`);
   const includes=Array.isArray(r.includes)?r.includes
     :(r.includes?String(r.includes).split(/\n|؛|;/).map(x=>x.trim()).filter(Boolean):[]);
   return `<div class="result-box"><h3>${esc(t("نتيجة المراجعة"))}</h3>
