@@ -98,7 +98,12 @@ tbody tr.selected td{background:var(--note-bg)}
   .btn{min-height:50px}
   .toolbar .btn{flex:1}
 }
-</style>
+.report{border:1.5px solid var(--gold,#c9a24b);border-radius:16px;padding:18px;background:var(--green-soft,rgba(0,0,0,.03))}
+.report h3{margin:0 0 8px}.report .prices{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}
+.report .price{border:1px solid var(--line,#ddd);border-radius:12px;padding:10px 16px;text-align:center}
+.report .price b{font-size:22px;display:block}.report ul{margin:6px 0;padding-inline-start:22px}
+.report .src{white-space:pre-wrap;word-break:break-word;font-size:15.5px;line-height:1.9;border-top:1px dashed var(--line,#ccc);margin-top:12px;padding-top:10px}
+.report a{color:inherit;text-decoration:underline}</style>
 </head>
 <body>
 
@@ -183,6 +188,8 @@ tbody tr.selected td{background:var(--note-bg)}
         <h2 id="editorTitle">تفاصيل الطلب</h2>
         <div class="details" id="editorDetails"></div>
         <p class="muted" id="editorNotes"></p>
+        <div id="autoReport" style="margin-top:14px"></div>
+        <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">تعديل يدوي (اختياري — النتيجة تُكتب تلقائياً)</summary>
         <form class="grid" id="editorForm" style="margin-top:16px">
           <label>حالة الطلب
             <select name="status">
@@ -211,7 +218,7 @@ tbody tr.selected td{background:var(--note-bg)}
             <button class="btn" type="submit" id="saveBtn">حفظ الحالة والنتيجة</button>
             <button class="btn ghost" type="button" id="closeEditorBtn">إغلاق</button>
           </div>
-        </form>
+        </form></details>
         <div class="msg" id="editorMsg" role="status"></div>
       </section>
     </section>
@@ -254,6 +261,25 @@ function resultSummary(r){
     parts.push("الإجمالي "+r.total+" "+(r.currency||"ر.س"));
   if(r.sourcesInternal)parts.push("مصادر داخلية محفوظة");
   return parts.length?parts.join(" · "):"—";
+}
+function linkify(text){return esc(text).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);}
+function autoReportHtml(d){
+  const r=d.result||{};
+  if(!r||(!r.summary&&r.avgPerNight==null&&!r.sourcesInternal))
+    return `<div class="report"><h3>تقرير البحث التلقائي</h3><p class="muted">${(d.status||"submitted")==="reviewing"?"جارٍ البحث الآن في محركات الفنادق… ستظهر هنا العروض التي وجدتها وما قدمته للعميل فور اكتمالها.":"لم يبدأ البحث بعد — سيبدأ تلقائياً عند وصول الطلب، ويظهر هنا تقرير العروض كاملاً دون أي إدخال يدوي منك."}</p></div>`;
+  const cur=r.currency||"ر.س",inc=Array.isArray(r.includes)?r.includes:String(r.includes||"").split("\n").filter(Boolean);
+  return `<div class="report"><h3>تقرير البحث التلقائي — ما بحثته وقدمته للعميل</h3>
+  ${r.searchedAt?`<p class="muted">وقت البحث: ${esc(fmtDate(r.searchedAt))}</p>`:""}
+  <div class="prices">
+   ${r.avgPerNight!=null?`<div class="price"><small>متوسط الليلة</small><b>${esc(r.avgPerNight)} ${esc(cur)}</b></div>`:""}
+   ${r.total!=null?`<div class="price"><small>الإجمالي</small><b>${esc(r.total)} ${esc(cur)}</b></div>`:""}
+   ${r.nights?`<div class="price"><small>الليالي</small><b>${esc(r.nights)}</b></div>`:""}
+  </div>
+  ${r.distanceNote?`<p><b>المسافة والمشي:</b> ${esc(r.distanceNote)}</p>`:""}
+  ${r.summary?`<p><b>الملخص المقدم للعميل:</b> ${esc(r.summary)}</p>`:""}
+  ${inc.length?`<p><b>ما يشمله العرض:</b></p><ul>${inc.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+  ${r.sourcesInternal?`<div class="src"><b>العروض والمصادر التي بحثتها (داخلي — لا تظهر للعميل):</b>\n${linkify(r.sourcesInternal)}</div>`:""}
+  </div>`;
 }
 function renderStats(){
   const count=s=>requests.filter(r=>(r.data.status||"submitted")===s).length;
@@ -317,6 +343,7 @@ function openEditor(id,scroll=true){
     "الحالة: "+(STATUS_LABEL[st]||st)
   ].map(x=>`<span>${esc(x)}</span>`).join("");
   $("editorNotes").textContent=d.notes?("ملاحظات العميل: "+d.notes):"لا ملاحظات من العميل.";
+  $("autoReport").innerHTML=autoReportHtml(d);
   const f=$("editorForm").elements;
   f.status.value=st;
   f.currency.value=r.currency||"ر.س";
@@ -380,7 +407,7 @@ async function refreshSession(){
   $("whoami").textContent=user?user.email:"";
   if(user&&!isOwner)
     showMsg("loginMsg","هذا الحساب ليس حساب المالك، والطلبات لا تظهر إلا لبريد المالك. سجّل الخروج وادخل بالبريد الصحيح.");
-  if(isOwner&&!recoveryMode)loadRequests();
+  if(isOwner&&!recoveryMode)loadRequests();setInterval(()=>{if(sb&&!document.hidden)loadRequests();},30000);
 }
 $("loginForm").addEventListener("submit",async ev=>{
   ev.preventDefault();if(!sb)return;
