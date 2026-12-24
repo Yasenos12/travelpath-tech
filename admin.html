@@ -338,7 +338,7 @@ function openEditor(id,scroll=true){
   const d=row.data||{},r=d.result||{},st=d.status||"submitted";
   $("editorTitle").textContent="طلب "+(d.code||"")+" — "+(d.name||"");
   $("editorDetails").innerHTML=[
-    "التواصل: "+(d.contact||"—"),
+    "الجوال: "+(d.contact||"—"),"البريد: "+(d.email||"—"),
     "الوجهة: "+(d.destinationName||d.destination||"—"),
     "الباقة: "+(d.packageType||"—"),
     "الأفراد: "+(d.people??"—"),

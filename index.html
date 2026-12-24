@@ -693,10 +693,11 @@ html[dir="ltr"] .progress i{animation-name:slideL}
 <section id="request" class="photo-sec">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">ابدأ رحلتك</span><h2 class="sec">اطلب باقتك</h2>
-    <p class="lead">اترك بياناتك الأساسية وسنتواصل معك بخيارات مناسبة لموعدك وعددكم وميزانيتك، دون أي التزام.</p></div>
+    <p class="lead">اترك بياناتك الأساسية وسنتواصل معك بخيارات مناسبة لموعدك وعددكم وميزانيتك، دون أي التزام. بريدك الإلكتروني لازم لإرسال طريقة الدفع والفاتورة بعد تأكيد الحجز.</p></div>
     <form class="request" id="requestForm">
       <label>الاسم الكامل<input required name="name" autocomplete="name" placeholder="مثال: محمد أحمد"></label>
-      <label>الجوال أو البريد الإلكتروني<input required name="contact" autocomplete="tel" placeholder="05xxxxxxxx أو name@mail.com"></label>
+      <label>رقم الجوال<input required name="contact" type="tel" autocomplete="tel" placeholder="05xxxxxxxx"></label>
+      <label>البريد الإلكتروني<input required name="email" type="email" autocomplete="email" placeholder="name@mail.com"></label>
       <label>عدد الأشخاص<input type="number" name="people" min="1" max="100" value="2"></label>
       <label>الوجهة
         <select name="destination" id="destinationSelect"><!-- الوجهات المتاحة فقط --></select>
@@ -891,7 +892,9 @@ const I18N_EN={
 "محطات قطار الحرمين خمس: مكة (الرصيفة)، جدة (السليمانية)، مطار جدة، مدينة الملك عبدالله الاقتصادية، المدينة المنورة. الحجز من sar.hhr.sa أو تطبيق القطار أو نسك. الأسعار تقريبية قبل الضريبة والرسوم وتتغير بالموسم (آخر تحقق: ديسمبر 2026).":"The Haramain Train has five stations: Makkah (Al Rusayfah), Jeddah (Al Sulaymaniyah), Jeddah Airport, King Abdullah Economic City, and Madinah. Book via sar.hhr.sa, the train app, or Nusuk. Prices are approximate, before tax and fees, and change with the season (last checked: December 2026).",
 "ابدأ رحلتك":"Start Your Journey",
 "اترك بياناتك الأساسية وسنتواصل معك بخيارات مناسبة لموعدك وعددكم وميزانيتك، دون أي التزام.":"Leave your basic details and we will get back to you with options suited to your dates, party size and budget, with no obligation.",
-"الاسم الكامل":"Full Name","الجوال أو البريد الإلكتروني":"Mobile or Email","عدد الأشخاص":"Number of People",
+"الاسم الكامل":"Full Name",
+"رقم الجوال":"Mobile number",
+"البريد الإلكتروني":"Email address","الجوال أو البريد الإلكتروني":"Mobile or Email","عدد الأشخاص":"Number of People",
 "الوجهة":"Destination","نوع الباقة":"Package Type",
 "اقتصادية":"Economy","عائلية":"Family","قريبة من الحرم":"Near the Haram",
 "عمرة شاملة النقل":"Umrah with Transport","مكة والمدينة":"Makkah & Madinah","حسب اقتراحكم":"Your Recommendation",
@@ -1297,7 +1300,7 @@ function selectedAddon(toggleId,radioName){
 document.getElementById("requestForm").addEventListener("submit",async ev=>{
   ev.preventDefault();
   const f=new FormData(ev.target),msg=document.getElementById("formMsg"),btn=document.getElementById("submitBtn");
-  const payload={name:String(f.get("name")||"").trim(),contact:String(f.get("contact")||"").trim(),
+  const payload={name:String(f.get("name")||"").trim(),contact:String(f.get("contact")||"").trim(),email:String(f.get("email")||"").trim(),
     people:Number(f.get("people"))||null,destination:String(f.get("destination")||selectedDestination),
     destinationName:(DESTINATIONS.find(d=>d.id===(f.get("destination")||selectedDestination))||{}).name||"",packageType:String(f.get("packageType")||""),
     arrival:f.get("arrival")||null,departure:f.get("departure")||null,
