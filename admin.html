@@ -345,7 +345,9 @@ function openEditor(id,scroll=true){
     "الوصول: "+(d.arrival||"غير محدد"),
     "المغادرة: "+(d.departure||"غير محدد"),
     "قُدّم: "+fmtDate(d.submittedAt||row.updated_at),
-    "الحالة: "+(STATUS_LABEL[st]||st)
+    "الحالة: "+(STATUS_LABEL[st]||st),
+    ...(d.addons&&d.addons.airport?["نقل المطار: "+d.addons.airport.mode+" (متوسط "+d.addons.airport.avgPrice+" ر.س/"+d.addons.airport.per+")"]:[]),
+    ...(d.addons&&d.addons.tour?["جولة المزارات: "+d.addons.tour.mode+" (متوسط "+d.addons.tour.avgPrice+" ر.س/"+d.addons.tour.per+")"]:[])
   ].map(x=>`<span>${esc(x)}</span>`).join("");
   $("editorNotes").textContent=d.notes?("ملاحظات العميل: "+d.notes):"لا ملاحظات من العميل.";
   $("autoReport").innerHTML=autoReportHtml(d);
