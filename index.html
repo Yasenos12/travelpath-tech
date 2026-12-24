@@ -424,6 +424,19 @@ form.track input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4p
   #requestSuccess{padding:18px}
   .code-chip{font-size:22px}
 }
+.searching{display:flex;align-items:center;gap:16px;margin:14px 0 6px}
+.spinner{flex:none;width:52px;height:52px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--gold);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.searching .s-title{font-size:21px;font-weight:700;color:var(--heading)}
+.searching .s-sub{color:var(--muted);font-size:16.5px}
+.dots::after{content:"";animation:dots 1.6s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.progress{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin:12px 0 4px}
+.progress i{display:block;height:100%;width:40%;border-radius:999px;background:linear-gradient(90deg,var(--green),var(--gold));animation:slide 1.8s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(160%)}100%{transform:translateX(-260%)}}
+html[dir="ltr"] .progress i{animation-name:slideL}
+@keyframes slideL{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+@media(prefers-reduced-motion:reduce){.spinner,.progress i,.dots::after{animation:none}}
 </style>
 </head>
 <body>
@@ -903,6 +916,12 @@ const I18N_EN={
 "جاري المراجعة والبحث في التواريخ التي اخترتها":"Reviewing and searching your chosen dates",
 "نعود إليك بالتفاصيل ومتوسط السعر":"We come back to you with the details and average price",
 "وصل طلبك بنجاح":"Your request has been received",
+"جارٍ البحث عن أفضل العروض لك":"Searching for the best offers for you",
+"الرجاء الانتظار لحظات":"Please wait a few moments",
+"قد يستغرق البحث بضع دقائق. يمكنك البقاء في هذه الصفحة، أو العودة بعد قليل ومتابعة طلبك برقم المتابعة أدناه مع جوالك أو بريدك.":"The search may take a few minutes. You can stay on this page, or come back shortly and follow your request with the tracking code below together with your mobile or email.",
+"نقارن أسعار الفنادق المناسبة لتواريخك":"Comparing hotel prices for your dates",
+"نتحقق من المسافة عن الحرم ووسائل النقل":"Checking distance from the Haram and transport options",
+"نحسب متوسط السعر لليلة والإجمالي":"Calculating the average nightly price and total",
 "رمز متابعة طلبك":"Your request tracking code",
 "انسخ الرمز":"Copy code","نُسخ الرمز ✓":"Code copied ✓",
 "احتفظ بهذا الرمز: به تتابع حالة طلبك من قسم «تتبع طلبك» أسفل الصفحة، مع جوالك أو بريدك.":"Keep this code: use it in the “Track Your Request” section below, with your mobile or email, to follow your request.",
@@ -1136,12 +1155,20 @@ function showRequestSuccess(code,status,scroll=true){
   lastSuccess={code,status};
   const box=document.getElementById("requestSuccess");if(!box)return;
   box.innerHTML=`<h3>${esc(t("وصل طلبك بنجاح"))} ✓</h3>
+    <div class="searching"><div class="spinner" aria-hidden="true"></div>
+      <div><div class="s-title">${esc(t("جارٍ البحث عن أفضل العروض لك"))}<span class="dots"></span></div>
+      <div class="s-sub" id="searchPhase">${esc(t("الرجاء الانتظار لحظات"))}</div></div></div>
+    <div class="progress" aria-hidden="true"><i></i></div>
+    <p>${esc(t("قد يستغرق البحث بضع دقائق. يمكنك البقاء في هذه الصفحة، أو العودة بعد قليل ومتابعة طلبك برقم المتابعة أدناه مع جوالك أو بريدك."))}</p>
     <p>${esc(t("رمز متابعة طلبك"))}:</p>
     <div class="code-row"><span class="code-chip" dir="ltr">${esc(code)}</span>
     <button type="button" class="copy-btn" id="copyCodeBtn">${esc(t("انسخ الرمز"))}</button></div>
     <p>${esc(t("احتفظ بهذا الرمز: به تتابع حالة طلبك من قسم «تتبع طلبك» أسفل الصفحة، مع جوالك أو بريدك."))}</p>
     ${stepsHtml(status)}`;
   box.classList.add("show");
+  clearInterval(window.__searchPhaseTimer);
+  const phases=["الرجاء الانتظار لحظات","نقارن أسعار الفنادق المناسبة لتواريخك","نتحقق من المسافة عن الحرم ووسائل النقل","نحسب متوسط السعر لليلة والإجمالي"];
+  let pi=0;window.__searchPhaseTimer=setInterval(()=>{const el=document.getElementById("searchPhase");if(!el){clearInterval(window.__searchPhaseTimer);return;}pi=(pi+1)%phases.length;el.textContent=t(phases[pi]);},4000);
   const copyBtn=document.getElementById("copyCodeBtn");
   if(copyBtn)copyBtn.addEventListener("click",async()=>{
     try{await navigator.clipboard.writeText(code);
