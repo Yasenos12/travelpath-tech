@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#083b2b">
+<title>TravelPath — لوحة طلبات الباقات</title>
+<script>(function(){try{var t=localStorage.getItem("travelpath-theme");
+if(t!=="dark"&&t!=="light")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
+document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+<style>
+:root{color-scheme:light;
+  --ink:#1e2b24;--muted:#5c6d62;--ivory:#faf6ec;--paper:#fffdf7;
+  --green:#0e5b41;--green-deep:#083b2b;--green-soft:#e7f0e9;
+  --gold:#c9a24b;--gold-soft:#f3e7c8;--clay:#b06a3b;--line:#e4d9c2;
+  --heading:#083b2b;--accent:#0e5b41;--input-bg:#fdfaf2;--note-bg:#fbf7ec;
+  --err-bg:#fbeae6;--err-ink:#8c3a24;--err-border:#efc4b8;
+  --shadow:0 10px 30px rgba(8,59,43,.08);
+  --font:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif}
+:root[data-theme="dark"]{color-scheme:dark;
+  --ink:#eef3e6;--muted:#b3c2ae;--ivory:#071a13;--paper:#0d2a1f;
+  --green:#177a57;--green-deep:#05241a;--green-soft:#14382a;
+  --gold:#d9b45f;--clay:#e2a46e;--line:#274a3a;
+  --heading:#f2e8cf;--accent:#7fd1a8;--input-bg:#0a241a;--note-bg:#0a241a;
+  --err-bg:#3a1f18;--err-ink:#f2b8a0;--err-border:#6e3a2a;
+  --shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{font-family:var(--font);background:var(--ivory);color:var(--ink);line-height:1.8;font-size:17px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(160deg,#062e21,var(--green-deep));color:#f7f1de;padding:22px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .name{font-size:26px;line-height:1.2}
+.brand .name small{display:block;font-size:14px;color:var(--gold-soft)}
+.head-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ background:linear-gradient(180deg,#d8b25e,var(--gold));color:#2a1e05;font-family:var(--font);
+ font-size:16.5px;padding:8px 26px;border-radius:999px;border:1px solid #a9853a;cursor:pointer;min-height:44px}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid var(--line)}
+header .btn.ghost{color:#f7f1de;border-color:rgba(243,231,200,.55)}
+.btn.small{padding:4px 16px;font-size:15px;min-height:38px}
+main{padding:34px 0 70px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;
+ padding:28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:5px;
+ background:linear-gradient(90deg,var(--green),var(--gold))}
+.card h2{color:var(--heading);font-size:24px;margin-bottom:6px}
+.muted{color:var(--muted);font-size:15.5px}
+#loginCard{max-width:460px;margin:30px auto}
+form.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form.grid .full{grid-column:1/-1}
+label{font-size:16px;color:var(--heading);display:block}
+input,select,textarea{width:100%;margin-top:4px;padding:10px 14px;border:1.5px solid var(--line);
+ border-radius:12px;font-family:var(--font);font-size:16.5px;background:var(--input-bg);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);
+ box-shadow:0 0 0 4px rgba(201,162,75,.18)}
+.msg{display:none;margin-top:16px;padding:12px 18px;border-radius:12px;font-size:16px}
+.msg.err{display:block;background:var(--err-bg);color:var(--err-ink);border:1px solid var(--err-border)}
+.msg.ok{display:block;background:var(--green-soft);color:var(--heading);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px;box-shadow:var(--shadow)}
+.stat small{color:var(--muted);display:block;font-size:14.5px}
+.stat b{font-size:30px;color:var(--accent)}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:16px}
+.toolbar label{flex:1;min-width:180px}
+.tablewrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);
+ border-radius:18px;box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:980px;font-size:15.5px}
+th{background:linear-gradient(180deg,#0d4a37,var(--green-deep));color:#f3e7c8;
+ padding:12px 14px;text-align:start;font-weight:400;white-space:nowrap}
+td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:var(--green-soft)}
+tbody tr.selected td{background:var(--note-bg)}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:embed;
+ letter-spacing:1px;color:var(--heading);white-space:nowrap}
+.badge{display:inline-block;padding:1px 12px;border-radius:999px;font-size:14px;white-space:nowrap;
+ border:1px solid var(--line);background:var(--note-bg);color:var(--muted)}
+.badge.submitted{background:var(--gold-soft);color:#7a5b16;border-color:#e6d3a3}
+:root[data-theme="dark"] .badge.submitted{background:#3a2f14;color:#ecd28f;border-color:#6e5620}
+.badge.reviewing{background:var(--green-soft);color:var(--heading)}
+.badge.completed{background:var(--green);color:#fff;border-color:var(--green)}
+#editor{margin-top:22px;display:none}
+#editor.show{display:block}
+#editor .details{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+#editor .details span{font-size:15px;background:var(--green-soft);color:var(--heading);
+ border:1px solid var(--line);padding:2px 14px;border-radius:999px}
+.empty{padding:34px;text-align:center;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:760px){
+  .wrap{padding:0 14px}
+  .card{padding:22px 18px}
+  form.grid{grid-template-columns:1fr}
+  input,select,textarea{font-size:16.5px;min-height:50px}
+  .btn{min-height:50px}
+  .toolbar .btn{flex:1}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="17" fill="#116149"/>
+        <rect x="2" y="2" width="60" height="60" rx="17" fill="none" stroke="#c9a24b" stroke-opacity=".55"/>
+        <path d="M14 50c10-1 9-9 15-14 5-4.2 8-4 11-8" stroke="#c9a24b" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="1 6.5"/>
+        <circle cx="14" cy="50" r="3.4" fill="#f3e7c8"/>
+        <path d="M45 12c4.6 0 8 3.5 8 8 0 6-8 13-8 13s-8-7-8-13c0-4.5 3.4-8 8-8z" fill="#c9a24b"/>
+        <path d="M47.6 16.6a4.4 4.4 0 1 0 2.6 6.2 5.4 5.4 0 0 1-2.6-6.2z" fill="#083b2b"/>
+      </svg>
+      <div class="name">TravelPath<small>لوحة طلبات الباقات — للإدارة فقط</small></div>
+    </div>
+    <div class="head-actions">
+      <span id="whoami" class="muted" style="color:#d9e4da"></span>
+      <button type="button" class="btn ghost small" id="themeBtn">الوضع المظلم</button>
+      <button type="button" class="btn ghost small" id="logoutBtn" hidden>تسجيل الخروج</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="card" id="loginCard">
+      <h2>تسجيل دخول الإدارة</h2>
+      <p class="muted">الدخول ببريد المالك وكلمة مروره. الطلبات لا تظهر إلا لهذا الحساب.</p>
+      <form class="grid" id="loginForm" style="grid-template-columns:1fr;margin-top:16px">
+        <label>البريد الإلكتروني<input required type="email" name="email" autocomplete="username" dir="ltr" style="text-align:left"></label>
+        <label>كلمة المرور<input required type="password" name="password" autocomplete="current-password"></label>
+        <button class="btn" type="submit" id="loginBtn">دخول</button>
+      </form>
+      <div class="msg" id="loginMsg" role="alert"></div>
+    </section>
+
+    <section id="dash" hidden>
+      <div class="stats" id="stats"></div>
+      <div class="toolbar">
+        <label>الحالة
+          <select id="statusFilter">
+            <option value="">كل الحالات</option>
+            <option value="submitted">تم تقديم الطلب</option>
+            <option value="reviewing">جاري المراجعة والبحث</option>
+            <option value="completed">اكتملت المراجعة</option>
+          </select>
+        </label>
+        <label>بحث (اسم، رمز، جوال/بريد، باقة)
+          <input id="searchBox" type="search" placeholder="اكتب للتصفية…">
+        </label>
+        <button type="button" class="btn" id="refreshBtn">تحديث الطلبات</button>
+      </div>
+      <div class="msg" id="dashMsg" role="alert"></div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr>
+            <th>الرمز</th><th>العميل</th><th>التواصل</th><th>الوجهة / الباقة</th>
+            <th>الأفراد</th><th>التواريخ</th><th>قُدّم في</th><th>الحالة</th><th>النتيجة</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="empty" id="emptyBox" hidden>لا طلبات مطابقة.</div>
+      </div>
+
+      <section class="card" id="editor">
+        <h2 id="editorTitle">تفاصيل الطلب</h2>
+        <div class="details" id="editorDetails"></div>
+        <p class="muted" id="editorNotes"></p>
+        <form class="grid" id="editorForm" style="margin-top:16px">
+          <label>حالة الطلب
+            <select name="status">
+              <option value="submitted">تم تقديم الطلب</option>
+              <option value="reviewing">جاري المراجعة والبحث في التواريخ</option>
+              <option value="completed">اكتملت المراجعة — النتيجة جاهزة للعميل</option>
+            </select>
+          </label>
+          <label>العملة
+            <select name="currency">
+              <option value="ر.س">ر.س</option><option value="SAR">SAR</option>
+              <option value="$">$</option><option value="€">€</option>
+            </select>
+          </label>
+          <label>متوسط السعر لليلة<input name="avgPerNight" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label>الإجمالي التقريبي<input name="total" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label>عدد الليالي<input name="nights" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label>ملاحظة المسافة / المشي<input name="distanceNote" placeholder="مثال: سكن على بعد ٤٠٠–٧٠٠م، مشي ٦–١٠ دقائق للحرم"></label>
+          <label class="full">ملخص النتيجة للعميل (دون أسماء فنادق)
+            <textarea name="summary" rows="3" placeholder="مثال: متوسط عروض الباقة الاقتصادية لتواريخك في فنادق العزيزية مع حافلات للحرم…"></textarea></label>
+          <label class="full">ما يشمله العرض (سطر لكل بند)
+            <textarea name="includes" rows="3" placeholder="سكن مع حافلات ترددية للحرم&#10;نقل من مطار جدة"></textarea></label>
+          <label class="full">المصادر الداخلية (لا تظهر للعميل أبداً)
+            <textarea name="sourcesInternal" rows="3" placeholder="المواقع والأسعار التي بُني عليها المتوسط وتاريخ البحث"></textarea></label>
+          <div class="full" style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn" type="submit" id="saveBtn">حفظ الحالة والنتيجة</button>
+            <button class="btn ghost" type="button" id="closeEditorBtn">إغلاق</button>
+          </div>
+        </form>
+        <div class="msg" id="editorMsg" role="status"></div>
+      </section>
+    </section>
+
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+const OWNER_EMAIL="yasenos12@gmail.com";
+const STATUS_LABEL={submitted:"تم تقديم الطلب",reviewing:"جاري المراجعة والبحث",completed:"اكتملت المراجعة"};
+const cfg=window.APP_CONFIG||{};
+const sb=(window.supabase&&cfg.SUPABASE_URL&&cfg.SUPABASE_ANON_KEY)
+  ?window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY):null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let requests=[],selectedId=null;
+
+function showMsg(id,text,kind){
+  const el=$(id);el.className="msg "+(kind||"err");el.textContent=text||"";
+  if(!text)el.className="msg";
+}
+function fmtDate(iso){
+  if(!iso)return "—";
+  const d=new Date(iso);if(isNaN(d))return String(iso);
+  return d.toLocaleString("ar-SA",{dateStyle:"medium",timeStyle:"short"});
+}
+function resultSummary(r){
+  if(!r)return "—";
+  const parts=[];
+  if(r.avgPerNight!==null&&r.avgPerNight!==undefined&&r.avgPerNight!=="")
+    parts.push("متوسط الليلة "+r.avgPerNight+" "+(r.currency||"ر.س"));
+  if(r.total!==null&&r.total!==undefined&&r.total!=="")
+    parts.push("الإجمالي "+r.total+" "+(r.currency||"ر.س"));
+  if(r.sourcesInternal)parts.push("مصادر داخلية محفوظة");
+  return parts.length?parts.join(" · "):"—";
+}
+function renderStats(){
+  const count=s=>requests.filter(r=>(r.data.status||"submitted")===s).length;
+  $("stats").innerHTML=
+    [["كل الطلبات",requests.length],["جديدة",count("submitted")],
+     ["قيد المراجعة",count("reviewing")],["مكتملة",count("completed")]]
+    .map(([label,n])=>`<div class="stat"><small>${label}</small><b>${n}</b></div>`).join("");
+}
+function renderRows(){
+  const status=$("statusFilter").value;
+  const q=$("searchBox").value.trim().toLowerCase();
+  const shown=requests.filter(r=>{
+    const d=r.data||{};
+    if(status&&(d.status||"submitted")!==status)return false;
+    if(!q)return true;
+    return [d.code,d.name,d.contact,d.packageType,d.destinationName]
+      .some(v=>String(v||"").toLowerCase().includes(q));
+  });
+  $("rows").innerHTML=shown.map(r=>{
+    const d=r.data||{},st=d.status||"submitted";
+    return `<tr data-id="${esc(r.id)}" class="${r.id===selectedId?"selected":""}">
+      <td><span class="code">${esc(d.code||"—")}</span></td>
+      <td>${esc(d.name||"—")}</td>
+      <td dir="auto">${esc(d.contact||"—")}</td>
+      <td>${esc(d.destinationName||d.destination||"—")}<br><span class="muted">${esc(d.packageType||"")}</span></td>
+      <td>${esc(d.people??"—")}</td>
+      <td dir="ltr" style="text-align:right">${esc(d.arrival||"…")} ← ${esc(d.departure||"…")}</td>
+      <td>${esc(fmtDate(d.submittedAt||r.updated_at))}</td>
+      <td><span class="badge ${esc(st)}">${esc(STATUS_LABEL[st]||st)}</span></td>
+      <td>${esc(resultSummary(d.result))}</td>
+    </tr>`;}).join("");
+  $("emptyBox").hidden=shown.length>0;
+  document.querySelectorAll("#rows tr").forEach(tr=>
+    tr.addEventListener("click",()=>openEditor(tr.dataset.id)));
+}
+async function loadRequests(){
+  if(!sb)return;
+  showMsg("dashMsg","");
+  const btn=$("refreshBtn");btn.disabled=true;btn.textContent="جارٍ التحميل…";
+  const{data,error}=await sb.from("travel_requests")
+    .select("id,data,updated_at").order("updated_at",{ascending:false});
+  btn.disabled=false;btn.textContent="تحديث الطلبات";
+  if(error){showMsg("dashMsg","تعذّر تحميل الطلبات: "+error.message);return;}
+  requests=data||[];
+  renderStats();renderRows();
+  if(selectedId&&requests.some(r=>r.id===selectedId))openEditor(selectedId,false);
+}
+function openEditor(id,scroll=true){
+  const row=requests.find(r=>r.id===id);if(!row)return;
+  selectedId=id;renderRows();
+  const d=row.data||{},r=d.result||{},st=d.status||"submitted";
+  $("editorTitle").textContent="طلب "+(d.code||"")+" — "+(d.name||"");
+  $("editorDetails").innerHTML=[
+    "التواصل: "+(d.contact||"—"),
+    "الوجهة: "+(d.destinationName||d.destination||"—"),
+    "الباقة: "+(d.packageType||"—"),
+    "الأفراد: "+(d.people??"—"),
+    "الوصول: "+(d.arrival||"غير محدد"),
+    "المغادرة: "+(d.departure||"غير محدد"),
+    "قُدّم: "+fmtDate(d.submittedAt||row.updated_at),
+    "الحالة: "+(STATUS_LABEL[st]||st)
+  ].map(x=>`<span>${esc(x)}</span>`).join("");
+  $("editorNotes").textContent=d.notes?("ملاحظات العميل: "+d.notes):"لا ملاحظات من العميل.";
+  const f=$("editorForm").elements;
+  f.status.value=st;
+  f.currency.value=r.currency||"ر.س";
+  f.avgPerNight.value=r.avgPerNight??"";
+  f.total.value=r.total??"";
+  f.nights.value=r.nights??"";
+  f.distanceNote.value=r.distanceNote||"";
+  f.summary.value=r.summary||"";
+  f.includes.value=Array.isArray(r.includes)?r.includes.join("\n"):(r.includes||"");
+  f.sourcesInternal.value=r.sourcesInternal||"";
+  showMsg("editorMsg","");
+  $("editor").classList.add("show");
+  if(scroll)$("editor").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("closeEditorBtn").addEventListener("click",()=>{
+  selectedId=null;$("editor").classList.remove("show");renderRows();
+});
+$("editorForm").addEventListener("submit",async ev=>{
+  ev.preventDefault();
+  const row=requests.find(r=>r.id===selectedId);if(!row||!sb)return;
+  const f=ev.target.elements;
+  const num=v=>{const n=Number(v);return v===""||!isFinite(n)?null:n;};
+  const result={
+    avgPerNight:num(f.avgPerNight.value),
+    total:num(f.total.value),
+    nights:num(f.nights.value),
+    currency:f.currency.value,
+    distanceNote:f.distanceNote.value.trim()||null,
+    summary:f.summary.value.trim()||null,
+    includes:f.includes.value.split("\n").map(x=>x.trim()).filter(Boolean),
+    sourcesInternal:f.sourcesInternal.value.trim()||null,
+    updatedAt:new Date().toISOString()
+  };
+  const hasResult=[result.avgPerNight,result.total,result.summary,result.distanceNote]
+    .some(v=>v!==null&&v!=="")||result.includes.length>0;
+  const data={...row.data,status:f.status.value,
+    result:hasResult||result.sourcesInternal?result:(row.data.result||null),
+    updatedAt:new Date().toISOString()};
+  const btn=$("saveBtn");btn.disabled=true;btn.textContent="جارٍ الحفظ…";
+  const{error}=await sb.from("travel_requests")
+    .update({data,updated_at:new Date().toISOString()}).eq("id",row.id);
+  btn.disabled=false;btn.textContent="حفظ الحالة والنتيجة";
+  if(error){showMsg("editorMsg","تعذّر الحفظ: "+error.message);return;}
+  row.data=data;renderStats();renderRows();openEditor(row.id,false);
+  showMsg("editorMsg","حُفظت الحالة والنتيجة. العميل يراها عند تتبع طلبه بالرمز.","ok");
+});
+$("statusFilter").addEventListener("change",renderRows);
+$("searchBox").addEventListener("input",renderRows);
+$("refreshBtn").addEventListener("click",loadRequests);
+
+/* ===== الدخول والجلسة ===== */
+async function refreshSession(){
+  if(!sb){showMsg("loginMsg","إعدادات الاتصال غير متاحة.");return;}
+  const{data}=await sb.auth.getSession();
+  const user=data&&data.session?data.session.user:null;
+  const isOwner=!!user&&(user.email||"").toLowerCase()===OWNER_EMAIL;
+  $("loginCard").hidden=isOwner;
+  $("dash").hidden=!isOwner;
+  $("logoutBtn").hidden=!user;
+  $("whoami").textContent=user?user.email:"";
+  if(user&&!isOwner)
+    showMsg("loginMsg","هذا الحساب ليس حساب المالك، والطلبات لا تظهر إلا لبريد المالك. سجّل الخروج وادخل بالبريد الصحيح.");
+  if(isOwner)loadRequests();
+}
+$("loginForm").addEventListener("submit",async ev=>{
+  ev.preventDefault();if(!sb)return;
+  const f=ev.target.elements,btn=$("loginBtn");
+  btn.disabled=true;btn.textContent="جارٍ الدخول…";showMsg("loginMsg","");
+  const{error}=await sb.auth.signInWithPassword({
+    email:f.email.value.trim(),password:f.password.value});
+  btn.disabled=false;btn.textContent="دخول";
+  if(error){showMsg("loginMsg","تعذّر الدخول: تأكد من البريد وكلمة المرور.");return;}
+  refreshSession();
+});
+$("logoutBtn").addEventListener("click",async()=>{
+  if(sb)await sb.auth.signOut();
+  requests=[];selectedId=null;$("editor").classList.remove("show");
+  refreshSession();
+});
+if(sb)sb.auth.onAuthStateChange(()=>refreshSession());
+refreshSession();
+
+/* الوضع الليلي — نفس مفتاح الموقع العام */
+function syncThemeBtn(){
+  $("themeBtn").textContent=
+    document.documentElement.dataset.theme==="dark"?"الوضع الفاتح":"الوضع المظلم";
+}
+$("themeBtn").addEventListener("click",()=>{
+  const next=document.documentElement.dataset.theme==="dark"?"light":"dark";
+  document.documentElement.dataset.theme=next;
+  try{localStorage.setItem("travelpath-theme",next);}catch(e){}
+  syncThemeBtn();
+});
+syncThemeBtn();
+</script>
+</body>
+</html>
