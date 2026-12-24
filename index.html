@@ -158,6 +158,13 @@ footer b{color:#fff;font-weight:400;font-size:20px}
 @media(max-width:640px){body{font-size:18px}form.request{grid-template-columns:1fr;padding:26px 20px}
  section{padding:52px 0 6px}nav.links{font-size:16px}.logo-text{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gallery figure{margin:0;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 10px 28px rgba(8,59,43,.12);border:1px solid rgba(201,162,75,.35)}
+.gallery img{width:100%;height:220px;object-fit:cover;display:block;transition:transform .5s}
+.gallery figure:hover img{transform:scale(1.05)}
+.gallery figcaption{padding:12px 16px;font-size:16px;color:var(--green2)}
+@media(max-width:820px){.gallery{grid-template-columns:1fr}.gallery img{height:240px}}
 </style>
 </head>
 <body>
@@ -235,6 +242,18 @@ footer b{color:#fff;font-weight:400;font-size:20px}
     <p class="lead">TravelPath منصة وجهات متعددة، ومكة المكرمة هي وجهتنا الأولى المتاحة الآن. اختر وجهتك لعرض باقاتها وسكنها وخيارات التنقل فيها، ووجهات أخرى تنضم تباعاً.</p></div>
     <div class="dest-grid" id="destGrid"><!-- تُبنى من مصفوفة DESTINATIONS --></div>
     <div id="destNote" role="status"></div>
+  </div>
+</section>
+
+<section id="taif-gallery">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">لمحة من وجهة قادمة</span><h2 class="sec">تلفريك الطائف</h2>
+    <p class="lead">عربات تلفريك الهدا تنساب فوق الجبال والطريق الجبلي المتعرج بين الطائف ومكة. الطائف وجهة قادمة إلى TravelPath، ولم تُفتح للحجز بعد.</p></div>
+    <div class="gallery">
+      <figure><img src="assets/taif-cablecar-1.jpg" alt="عربة تلفريك الطائف الحمراء فوق جبال الهدا" loading="lazy"><figcaption>عربة حمراء فوق منحدرات الهدا</figcaption></figure>
+      <figure><img src="assets/taif-cablecar-2.jpg" alt="عربة تلفريك الطائف الصفراء فوق الطريق الجبلي الأخضر" loading="lazy"><figcaption>إطلالة على الطريق الجبلي من العربة</figcaption></figure>
+      <figure><img src="assets/taif-cablecar-3.jpg" alt="عربتا تلفريك الطائف الصفراء والزرقاء بجانب برج التلفريك" loading="lazy"><figcaption>عربتان عند برج التلفريك</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -408,7 +427,7 @@ footer b{color:#fff;font-weight:400;font-size:20px}
         <path d="M47.6 16.6a4.4 4.4 0 1 0 2.6 6.2 5.4 5.4 0 0 1-2.6-6.2z" fill="#083b2b"/>
       </svg><div><b>TravelPath</b> — وجهات متعددة نخطط لها، ونبدأ الآن بمكة المكرمة: باقات وسكن ونقل مرتب بعناية، ووجهات أخرى تنضم تباعاً.</div></div>
     <div>الأسعار والمدد المعروضة تقريبية وقابلة للتغير حسب الموسم والطلب، وتُؤكد عند الحجز.</div>
-    <div class="credits">الصور من <a href="https://commons.wikimedia.org" rel="noopener">Wikimedia Commons</a> برخص حرة، مع قصّ وتغيير حجم: مكة Adli Wahid وBasile Morin ‏(CC BY-SA 4.0)، باب الكعبة وكالة الأنباء السعودية ‏(CC BY-SA 4.0)، إطلالة مكة Wurzelgnohm ‏(CC0)، المدينة TheHadiRahim ‏(CC0)، جدة Tahir mq ‏(CC BY-SA 4.0)، الرياض Wajahat Mahmood ‏(CC BY-SA 2.0)، العلا Following Hadrian ‏(CC BY-SA 2.0)، الهدا Richard Mortel ‏(CC BY 2.0)، قطار الحرمين Glory20 ‏(CC BY-SA 4.0). التفاصيل وروابط كل صورة في <a href="assets/SOURCES.md">assets/SOURCES.md</a>.</div>
+    <div class="credits">صور تلفريك الطائف أرسلها صاحب الموقع. وبقية الصور من <a href="https://commons.wikimedia.org" rel="noopener">Wikimedia Commons</a> برخص حرة، مع قصّ وتغيير حجم: مكة Adli Wahid وBasile Morin ‏(CC BY-SA 4.0)، باب الكعبة وكالة الأنباء السعودية ‏(CC BY-SA 4.0)، إطلالة مكة Wurzelgnohm ‏(CC0)، المدينة TheHadiRahim ‏(CC0)، جدة Tahir mq ‏(CC BY-SA 4.0)، الرياض Wajahat Mahmood ‏(CC BY-SA 2.0)، العلا Following Hadrian ‏(CC BY-SA 2.0)، قطار الحرمين Glory20 ‏(CC BY-SA 4.0). التفاصيل وروابط كل صورة في <a href="assets/SOURCES.md">assets/SOURCES.md</a>.</div>
   </div>
 </footer>
 
@@ -424,7 +443,7 @@ const DESTINATIONS=[
  {id:"jeddah",name:"جدة",desc:"بوابة الحرمين وواجهة البحر الأحمر.",available:false,img:"assets/jeddah.jpg",alt:"نافورة الملك فهد مضيئة ليلاً على كورنيش جدة"},
  {id:"riyadh",name:"الرياض",desc:"العاصمة: أعمال وترفيه ومواسم.",available:false,img:"assets/riyadh.jpg",alt:"برج المملكة في الرياض"},
  {id:"alula",name:"العلا",desc:"الحجر والتراث والطبيعة الصحراوية.",available:false,img:"assets/alula.jpg",alt:"قصر الفريد، مقبرة نبطية منحوتة في صخرة بالحجر في العلا"},
- {id:"taif",name:"الطائف",desc:"أجواء جبلية وبساتين الورد وتلفريك الهدا.",available:false,img:"assets/taif-al-hada.jpg",alt:"طريق الهدا الجبلي بمنعطفاته قرب تلفريك الطائف"}
+ {id:"taif",name:"الطائف",desc:"أجواء جبلية وبساتين الورد وتلفريك الهدا.",available:false,img:"assets/taif-cablecar-1.jpg",alt:"عربة تلفريك الطائف الحمراء فوق جبال الهدا وطريقها الجبلي"}
 ];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let selectedDestination=(DESTINATIONS.find(d=>d.available)||DESTINATIONS[0]).id;
