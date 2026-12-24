@@ -49,7 +49,7 @@ main{padding:34px 0 70px}
  background:linear-gradient(90deg,var(--green),var(--gold))}
 .card h2{color:var(--heading);font-size:24px;margin-bottom:6px}
 .muted{color:var(--muted);font-size:15.5px}
-#loginCard{max-width:460px;margin:30px auto}
+#loginCard,#recoveryCard{max-width:460px;margin:30px auto}
 form.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 form.grid .full{grid-column:1/-1}
 label{font-size:16px;color:var(--heading);display:block}
@@ -135,6 +135,20 @@ tbody tr.selected td{background:var(--note-bg)}
         <button class="btn" type="submit" id="loginBtn">دخول</button>
       </form>
       <div class="msg" id="loginMsg" role="alert"></div>
+      <p class="muted" style="margin-top:14px;text-align:center">
+        <a href="#" id="forgotLink" style="color:var(--accent)">نسيت كلمة المرور؟ أرسل رابط تعيين جديداً إلى بريد المالك</a>
+      </p>
+    </section>
+
+    <section class="card" id="recoveryCard" hidden>
+      <h2>تعيين كلمة مرور جديدة</h2>
+      <p class="muted">وصلت عبر رابط استعادة كلمة المرور. عيّن كلمة مرور جديدة لحساب الإدارة، ثم ستُفتح لوحة الطلبات مباشرة.</p>
+      <form class="grid" id="recoveryForm" style="grid-template-columns:1fr;margin-top:16px">
+        <label>كلمة المرور الجديدة<input required type="password" name="password" autocomplete="new-password" minlength="6"></label>
+        <label>تأكيد كلمة المرور<input required type="password" name="confirm" autocomplete="new-password" minlength="6"></label>
+        <button class="btn" type="submit" id="recoveryBtn">حفظ كلمة المرور والدخول</button>
+      </form>
+      <div class="msg" id="recoveryMsg" role="alert"></div>
     </section>
 
     <section id="dash" hidden>
@@ -212,6 +226,10 @@ tbody tr.selected td{background:var(--note-bg)}
 const OWNER_EMAIL="yasenos12@gmail.com";
 const STATUS_LABEL={submitted:"تم تقديم الطلب",reviewing:"جاري المراجعة والبحث",completed:"اكتملت المراجعة"};
 const cfg=window.APP_CONFIG||{};
+/* التقاط رابط الاستعادة قبل أن يستهلكه عميل Supabase من الـhash */
+const hashParams=new URLSearchParams((location.hash||"").replace(/^#/,""));
+let recoveryMode=hashParams.get("type")==="recovery"&&!!hashParams.get("access_token");
+const recoveryError=hashParams.get("error_description")||hashParams.get("error");
 const sb=(window.supabase&&cfg.SUPABASE_URL&&cfg.SUPABASE_ANON_KEY)
   ?window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY):null;
 const $=id=>document.getElementById(id);
@@ -355,13 +373,14 @@ async function refreshSession(){
   const{data}=await sb.auth.getSession();
   const user=data&&data.session?data.session.user:null;
   const isOwner=!!user&&(user.email||"").toLowerCase()===OWNER_EMAIL;
-  $("loginCard").hidden=isOwner;
-  $("dash").hidden=!isOwner;
+  $("recoveryCard").hidden=!recoveryMode;
+  $("loginCard").hidden=isOwner||recoveryMode;
+  $("dash").hidden=!isOwner||recoveryMode;
   $("logoutBtn").hidden=!user;
   $("whoami").textContent=user?user.email:"";
   if(user&&!isOwner)
     showMsg("loginMsg","هذا الحساب ليس حساب المالك، والطلبات لا تظهر إلا لبريد المالك. سجّل الخروج وادخل بالبريد الصحيح.");
-  if(isOwner)loadRequests();
+  if(isOwner&&!recoveryMode)loadRequests();
 }
 $("loginForm").addEventListener("submit",async ev=>{
   ev.preventDefault();if(!sb)return;
@@ -378,8 +397,44 @@ $("logoutBtn").addEventListener("click",async()=>{
   requests=[];selectedId=null;$("editor").classList.remove("show");
   refreshSession();
 });
-if(sb)sb.auth.onAuthStateChange(()=>refreshSession());
+if(sb)sb.auth.onAuthStateChange(event=>{
+  if(event==="PASSWORD_RECOVERY")recoveryMode=true;
+  refreshSession();
+});
+if(recoveryError&&!recoveryMode)
+  showMsg("loginMsg","رابط الاستعادة غير صالح أو منتهٍ. اطلب رابطاً جديداً من «نسيت كلمة المرور» أدناه.");
 refreshSession();
+
+/* ===== تعيين كلمة مرور جديدة من رابط الاستعادة ===== */
+$("recoveryForm").addEventListener("submit",async ev=>{
+  ev.preventDefault();if(!sb)return;
+  const f=ev.target.elements,btn=$("recoveryBtn");
+  const password=f.password.value;
+  if(password.length<6){showMsg("recoveryMsg","كلمة المرور 6 أحرف على الأقل.");return;}
+  if(password!==f.confirm.value){showMsg("recoveryMsg","كلمتا المرور غير متطابقتين.");return;}
+  btn.disabled=true;btn.textContent="جارٍ الحفظ…";showMsg("recoveryMsg","");
+  const{data:sessionData}=await sb.auth.getSession();
+  if(!sessionData||!sessionData.session){
+    btn.disabled=false;btn.textContent="حفظ كلمة المرور والدخول";
+    showMsg("recoveryMsg","انتهت صلاحية رابط الاستعادة. اطلب رابطاً جديداً من صفحة الدخول.");
+    return;
+  }
+  const{error}=await sb.auth.updateUser({password});
+  btn.disabled=false;btn.textContent="حفظ كلمة المرور والدخول";
+  if(error){showMsg("recoveryMsg","تعذّر حفظ كلمة المرور: "+error.message);return;}
+  recoveryMode=false;
+  try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}
+  showMsg("loginMsg","عُيّنت كلمة المرور الجديدة بنجاح.","ok");
+  refreshSession();
+});
+$("forgotLink").addEventListener("click",async ev=>{
+  ev.preventDefault();if(!sb)return;
+  showMsg("loginMsg","");
+  const{error}=await sb.auth.resetPasswordForEmail(OWNER_EMAIL,{
+    redirectTo:location.origin+location.pathname});
+  if(error){showMsg("loginMsg","تعذّر إرسال رابط الاستعادة: "+error.message);return;}
+  showMsg("loginMsg","أُرسل رابط تعيين كلمة المرور إلى بريد المالك. افتحه وستظهر هنا خانة تعيين كلمة مرور جديدة.","ok");
+});
 
 /* الوضع الليلي — نفس مفتاح الموقع العام */
 function syncThemeBtn(){
