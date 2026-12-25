@@ -465,6 +465,22 @@ html[dir="ltr"] .progress i{animation-name:slideL}
 
 .wa-float{position:fixed;bottom:20px;inset-inline-end:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.28)}
 .wa-float svg{width:32px;height:32px;fill:#fff}
+
+/* تحسينات جوال: تبويبات ملفوفة، بطاقات نقل، نجوم الحقول المطلوبة */
+form.request label:has(>input[required])::before,form.request label:has(>select[required])::before{content:"* ";color:#c0392b;font-weight:700}
+@media(max-width:760px){
+  nav.links{flex-wrap:wrap;overflow:visible;gap:4px;padding-bottom:8px}
+  nav.links a{flex:1 1 30%;justify-content:center;text-align:center;padding:6px 4px;font-size:15.5px;white-space:normal}
+  .tablewrap{overflow:visible;border:0;background:transparent;box-shadow:none}
+  .tablewrap table{min-width:0;width:100%}
+  .tablewrap thead{display:none}
+  .tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%}
+  .tablewrap tr{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px;box-shadow:0 8px 22px rgba(8,59,43,.08)}
+  .tablewrap td{border:0;padding:6px 0;font-size:16px}
+  .tablewrap td::before{content:attr(data-label);display:block;font-size:13.5px;color:var(--muted);margin-bottom:2px}
+  .tablewrap td:first-child{font-size:18px;font-weight:700}
+  .tablewrap td:first-child::before{display:none}
+}
 </style>
 </head>
 <body>
@@ -1434,5 +1450,5 @@ var tx=null;grid.addEventListener("touchstart",function(e){tx=e.touches[0].clien
 grid.addEventListener("touchend",function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>45){go(i+(dx<0?1:-1));restart();}tx=null;},{passive:true});
 go(0);restart();})();
 </script>
-<script>document.getElementById("copyLinkBtn")?.addEventListener("click",async function(){try{await navigator.clipboard.writeText("https://travelpath.tech");this.textContent="تم النسخ ✓";}catch(e){}});</script><a class="wa-float" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" href="https://wa.me/966571073580?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20TravelPath%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A7%D8%AA%20%D9%85%D9%83%D8%A9"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></a></body>
+<script>document.getElementById("copyLinkBtn")?.addEventListener("click",async function(){try{await navigator.clipboard.writeText("https://travelpath.tech");this.textContent="تم النسخ ✓";}catch(e){}});</script><a class="wa-float" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" href="https://wa.me/966571073580?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20TravelPath%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A7%D8%AA%20%D9%85%D9%83%D8%A9"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></a><script>document.querySelectorAll(".tablewrap table").forEach(function(t){var heads=[].map.call(t.querySelectorAll("thead th"),function(th){return th.textContent.trim();});t.querySelectorAll("tbody tr").forEach(function(tr){[].forEach.call(tr.children,function(td,i){if(heads[i])td.setAttribute("data-label",heads[i]);});});});</script></body>
 </html>
