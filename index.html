@@ -493,6 +493,13 @@ form.request label:has(>input[required])::before,form.request label:has(>select[
 form.request .addon-toggle input[type=checkbox]{width:16px!important;height:16px!important;min-height:0!important;padding:0!important;margin:0;flex:none}
 form.request .addon-opt input[type=radio]{width:15px!important;height:15px!important;min-height:0!important;padding:0!important;margin:3px 0 0;flex:none}
 .addon-toggle{flex-direction:row;align-items:center}
+
+@media(max-width:760px){
+  nav.links{display:none}
+  .nav{padding:8px 0}
+  section[id]{scroll-margin-top:76px}
+  .wa-float{display:none}
+}
 </style>
 </head>
 <body>
@@ -581,14 +588,6 @@ form.request .addon-opt input[type=radio]{width:15px!important;height:15px!impor
   </div>
 </div>
 
-<section id="destinations" class="photo-sec">
-  <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">وجهات TravelPath</span><h2 class="sec">اختر وجهتك</h2>
-    <p class="lead">TravelPath منصة وجهات متعددة، ومكة المكرمة هي وجهتنا الأولى المتاحة الآن. اختر وجهتك لعرض باقاتها وسكنها وخيارات التنقل فيها، ووجهات أخرى تنضم تباعاً.</p></div>
-    <div class="dest-grid" id="destGrid"><!-- تُبنى من مصفوفة DESTINATIONS --></div>
-    <div id="destNote" role="status"></div>
-  </div>
-</section>
 
 
 <div data-destination-content="makkah">
@@ -599,6 +598,14 @@ form.request .addon-opt input[type=radio]{width:15px!important;height:15px!impor
     <figure class="banner"><img src="assets/makkah-packages.jpg?v=3" srcset="assets/makkah-packages.jpg?v=3 1600w" sizes="(max-width:1180px) 100vw, 1140px" alt="باب الكعبة المشرفة ومقام إبراهيم في المسجد الحرام" loading="lazy">
     <figcaption><b>باقات مكة</b> — سكن ونقل وزيارة مرتبة من وصولك حتى مغادرتك</figcaption></figure>
     <div class="grid" id="packagesGrid"><!-- تُملأ من قاعدة البيانات أو الافتراضية --></div>
+  </div>
+</section>
+<section id="destinations" class="photo-sec">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">وجهات TravelPath</span><h2 class="sec">اختر وجهتك</h2>
+    <p class="lead">TravelPath منصة وجهات متعددة، ومكة المكرمة هي وجهتنا الأولى المتاحة الآن. اختر وجهتك لعرض باقاتها وسكنها وخيارات التنقل فيها، ووجهات أخرى تنضم تباعاً.</p></div>
+    <div class="dest-grid" id="destGrid"><!-- تُبنى من مصفوفة DESTINATIONS --></div>
+    <div id="destNote" role="status"></div>
   </div>
 </section>
 
@@ -742,7 +749,7 @@ form.request .addon-opt input[type=radio]{width:15px!important;height:15px!impor
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">ابدأ رحلتك</span><h2 class="sec">اطلب باقتك</h2>
     <p class="lead">اترك بياناتك الأساسية وسنتواصل معك بخيارات مناسبة لموعدك وعددكم وميزانيتك، دون أي التزام. بريدك الإلكتروني لازم لإرسال طريقة الدفع والفاتورة بعد تأكيد الحجز.</p></div>
-    <p class="note" id="selectedPkgNote" hidden></p><p class="note">بعد الإرسال يصلك رمز متابعة فوراً، ونبحث في محركات الحجز ونعود إليك بمتوسط السعر خلال دقائق عادةً، دون أي التزام أو دفع قبل تأكيدك. بياناتك تُستخدم فقط لمعالجة طلبك والتواصل معك، وسياسة الإلغاء والاسترداد تُذكر في بريد التأكيد قبل أي دفع.</p><form class="request" id="requestForm">
+    <p class="note">تفضّل التواصل المباشر؟ <a target="_blank" rel="noopener" href="https://wa.me/966571073580">راسلنا واتساب</a></p><p class="note" id="selectedPkgNote" hidden></p><p class="note">بعد الإرسال يصلك رمز متابعة فوراً، ونبحث في محركات الحجز ونعود إليك بمتوسط السعر خلال دقائق عادةً، دون أي التزام أو دفع قبل تأكيدك. بياناتك تُستخدم فقط لمعالجة طلبك والتواصل معك، وسياسة الإلغاء والاسترداد تُذكر في بريد التأكيد قبل أي دفع.</p><form class="request" id="requestForm">
       <label>الاسم الكامل<input required name="name" autocomplete="name" placeholder="مثال: محمد أحمد"></label>
       <label>رقم الجوال<input required name="contact" type="tel" autocomplete="tel" placeholder="05xxxxxxxx"></label>
       <label>البريد الإلكتروني<input required name="email" type="email" autocomplete="email" placeholder="name@mail.com"></label>
@@ -1219,7 +1226,7 @@ function renderPackages(list){
    <article class="card">
      ${pkgIcon(p)}
      ${p.tag?`<span class="tag">${esc(p.tag)}</span>`:""}
-     <h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
+     <h3>${esc(p.title)} <span class="price">${esc(p.price||"")}</span></h3><p>${esc(p.desc)}</p>
      ${Array.isArray(p.includes)&&p.includes.length?`<ul>${p.includes.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:""}
      ${p.price?`<p class="price">${esc(p.price)}</p>`:""}
      ${p.fit?`<p class="fit"><b>${t("يناسب:")}</b> ${esc(p.fit)}</p>`:""}
