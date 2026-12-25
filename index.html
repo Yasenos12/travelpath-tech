@@ -501,6 +501,7 @@ form.request .addon-opt input[type=radio]{width:15px!important;height:15px!impor
   .wa-float{width:44px;height:44px;bottom:84px}.wa-float svg{width:24px;height:24px}
 }
 @media(max-width:760px){.mobile-cta{padding:7px 12px calc(7px + env(safe-area-inset-bottom))}.mobile-cta a{padding:9px;font-size:15.5px;border-radius:11px}body{padding-bottom:56px}.wa-float{bottom:66px}}
+.stars{display:flex;gap:4px;margin-top:6px}.stars button{background:none;border:0;font-size:34px;color:#cfc4a5;cursor:pointer;padding:2px;line-height:1}.stars button.on{color:#c9a24b}
 </style>
 </head>
 <body>
@@ -833,10 +834,21 @@ form.request .addon-opt input[type=radio]{width:15px!important;height:15px!impor
 </div></div></section>
 <section id="reviews"><div class="wrap">
 <div class="sec-head"><span class="eyebrow">ثقتكم</span><h2 class="sec">تقييمات العملاء</h2>
-<p class="lead">نبني TravelPath على تجارب عملائنا الأوائل، وسننشر تقييماتهم هنا بعد إتمام رحلاتهم. سافرت معنا؟ شاركنا تجربتك عبر واتساب.</p></div>
-<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
-<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=TravelPath%20%E2%80%94%20%D8%A8%D8%A7%D9%82%D8%A7%D8%AA%20%D9%85%D9%83%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%B1%D9%85%D8%A9%20https%3A%2F%2Ftravelpath.tech">شارك عبر واتساب</a>
-<a class="btn ghost" target="_blank" rel="noopener" href="https://x.com/intent/post?text=TravelPath%20%E2%80%94%20https%3A%2F%2Ftravelpath.tech">شارك عبر X</a>
+<p class="lead">سافرت معنا؟ شاركنا تقييمك، وسننشره هنا بعد مراجعته.</p></div>
+<div id="reviewsList" class="grid"></div>
+<form class="request" id="reviewForm" style="margin-top:22px">
+<label>اسمك<input name="rname" maxlength="60" placeholder="الاسم (اختياري)"></label>
+<label>تقييمك بالنجوم
+<span class="stars" id="stars">${""}
+<button type="button" data-v="1">★</button><button type="button" data-v="2">★</button><button type="button" data-v="3">★</button><button type="button" data-v="4">★</button><button type="button" data-v="5">★</button>
+</span></label>
+<label>أكثر ما أعجبك<select name="liked"><option>السعر</option><option>سرعة الرد</option><option>قرب السكن من الحرم</option><option>النقل والتنظيم</option><option>التعامل والمتابعة</option></select></label>
+<label class="full">اكتب تقييمك<textarea name="rtext" rows="3" maxlength="600" required placeholder="كيف كانت تجربتك مع TravelPath؟"></textarea></label>
+<button class="btn" type="submit" id="reviewBtn">أرسل التقييم</button>
+<div class="msg" id="reviewMsg"></div>
+</form>
+<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px">
+<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=TravelPath%20%E2%80%94%20https%3A%2F%2Ftravelpath.tech">شارك الموقع عبر واتساب</a>
 <button type="button" class="btn ghost" id="copyLinkBtn">نسخ رابط الموقع</button>
 </div></div></section>
 <footer>
@@ -1467,5 +1479,17 @@ var tx=null;grid.addEventListener("touchstart",function(e){tx=e.touches[0].clien
 grid.addEventListener("touchend",function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>45){go(i+(dx<0?1:-1));restart();}tx=null;},{passive:true});
 go(0);restart();})();
 </script>
-<script>document.getElementById("copyLinkBtn")?.addEventListener("click",async function(){try{await navigator.clipboard.writeText("https://travelpath.tech");this.textContent="تم النسخ ✓";}catch(e){}});</script><a class="wa-float" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" href="https://wa.me/966571073580?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20TravelPath%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A7%D8%AA%20%D9%85%D9%83%D8%A9"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></a><script>document.querySelectorAll(".tablewrap table").forEach(function(t){var heads=[].map.call(t.querySelectorAll("thead th"),function(th){return th.textContent.trim();});t.querySelectorAll("tbody tr").forEach(function(tr){[].forEach.call(tr.children,function(td,i){if(heads[i])td.setAttribute("data-label",heads[i]);});});});</script><div class="mobile-cta"><a class="primary" href="#request">اطلب عرض سعر</a><a class="ghost" href="#track">تتبّع طلبك</a></div></body>
+<script>document.getElementById("copyLinkBtn")?.addEventListener("click",async function(){try{await navigator.clipboard.writeText("https://travelpath.tech");this.textContent="تم النسخ ✓";}catch(e){}});</script><a class="wa-float" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" href="https://wa.me/966571073580?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20TravelPath%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A7%D8%AA%20%D9%85%D9%83%D8%A9"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></a><script>document.querySelectorAll(".tablewrap table").forEach(function(t){var heads=[].map.call(t.querySelectorAll("thead th"),function(th){return th.textContent.trim();});t.querySelectorAll("tbody tr").forEach(function(tr){[].forEach.call(tr.children,function(td,i){if(heads[i])td.setAttribute("data-label",heads[i]);});});});</script><div class="mobile-cta"><a class="primary" href="#request">اطلب عرض سعر</a><a class="ghost" href="#track">تتبّع طلبك</a></div><script>
+(function(){let rating=5;const stars=document.querySelectorAll("#stars button");
+function paint(){stars.forEach(b=>b.classList.toggle("on",+b.dataset.v<=rating));}
+stars.forEach(b=>b.addEventListener("click",()=>{rating=+b.dataset.v;paint();}));paint();
+document.getElementById("reviewForm")?.addEventListener("submit",async ev=>{
+ev.preventDefault();const f=new FormData(ev.target),msg=document.getElementById("reviewMsg");
+try{const{error}=await sb.rpc("submit_review",{p:{name:String(f.get("rname")||"").trim(),rating,liked:String(f.get("liked")||""),text:String(f.get("rtext")||"").trim()}});
+if(error)throw error;msg.textContent="شكراً! وصل تقييمك وسننشره بعد مراجعته ✓";msg.style.display="block";ev.target.reset();rating=5;paint();}
+catch(e){msg.textContent="تعذر إرسال التقييم، حاول مرة أخرى.";msg.style.display="block";}});
+(async()=>{try{const{data}=await sb.from("travel_reviews").select("data").eq("data->>approved","true").limit(12);
+const box=document.getElementById("reviewsList");if(box&&data&&data.length){box.innerHTML=data.map(r=>{const d=r.data;return `<article class="card"><div style="color:#c9a24b;font-size:22px">${"★".repeat(d.rating||5)}${"☆".repeat(5-(d.rating||5))}</div><p>${esc(d.text||"")}</p><small>${esc(d.name||"عميل TravelPath")} — أكثر ما أعجبه: ${esc(d.liked||"")}</small></article>`;}).join("");}}catch(e){}})();
+})();
+</script></body>
 </html>
