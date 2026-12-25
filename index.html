@@ -1389,15 +1389,10 @@ document.getElementById("requestForm").addEventListener("submit",async ev=>{
   let ok=false,code="";
   if(sb){
     /* إعادة المحاولة برمز جديد عند تصادم الرمز (قيد فريد في قاعدة البيانات) */
-    for(let attempt=0;attempt<5&&!ok;attempt++){
-      code=makeTrackingCode();
-      try{
-        const{error}=await sb.from("travel_requests")
-          .insert({id:crypto.randomUUID(),data:{...payload,code}});
-        if(!error)ok=true;
-        else if(error.code!=="23505")break;
-      }catch(e){break;}
-    }
+    try{
+      const{data,error}=await sb.rpc("submit_request",{p:payload});
+      if(!error&&data&&data.code){ok=true;code=data.code;}
+    }catch(e){}
   }
   btn.disabled=false;btn.textContent=t("أرسل الطلب");
   if(ok){
