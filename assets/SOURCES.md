@@ -72,3 +72,6 @@
 - التعديل: قصّ الشريط التسويقي السفلي كاملاً من الصورة الثالثة، وتحسين الجودة (تكبير، إزالة ضوضاء خفيفة، حدة وتباين وألوان) والضغط لعرض الويب
 - النسخ في الموقع: 1000×752 و800×532 و950×507 بكسل
 - صورة بطاقة الطائف هي taif-cablecar-1.jpg، والثلاث في معرض «تلفريك الطائف»
+- taif-cablecar-1.jpg: Al Hada cable car, Taif — foochia.com (1600x900)
+- taif-cablecar-2.jpg: Taif cable car — Expedia/trvl-media (1040x580, upscaled)
+- taif-cablecar-3.jpg: Al Hada cable car, Taif — goldenhost.co (680x510, upscaled)
