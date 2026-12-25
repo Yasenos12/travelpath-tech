@@ -506,7 +506,7 @@ syncThemeBtn();
     btn.disabled=true;const old=btn.textContent;btn.textContent="جارٍ الإرسال…";
     try{
       const{data,error}=await sb.functions.invoke("send-booking-email",{body:{kind,requestId:row.id,requestData:d,payInstructions:ta.value.trim()}});
-      if(error||!data||!data.ok)throw new Error((data&&data.error)||(error&&error.message)||"failed");
+      if(error||!data||!data.ok){let detail=(data&&data.error)||"";try{if(!detail&&error&&error.context)detail=(await error.context.text()).slice(0,300);}catch(_){}throw new Error(detail||(error&&error.message)||"failed");}
       showMsg("mailMsg","أُرسل البريد إلى "+d.email+" من bookings@travelpath.tech ✓","ok");
     }catch(e){showMsg("mailMsg","تعذّر الإرسال: "+e.message);}
     btn.disabled=false;btn.textContent=old;
