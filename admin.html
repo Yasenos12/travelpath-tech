@@ -192,11 +192,18 @@ tbody tr.selected td{background:var(--note-bg)}
         <div id="autoReport" style="margin-top:14px"></div>
         <div style="margin-top:16px;border:1.5px solid var(--line,#ddd);border-radius:16px;padding:16px">
           <h3 style="margin:0 0 8px">إرسال بريد للعميل من bookings@travelpath.tech</h3>
-          <label style="display:block;margin-bottom:10px">طريقة الدفع (تُحفظ في متصفحك وتُرفق في بريد الدفع)
-            <textarea id="payInstructions" rows="3" style="width:100%" placeholder="مثال: حوّل المبلغ إلى حساب … IBAN … باسم … ثم أرسل الإيصال رداً على هذا البريد"></textarea></label>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:10px">
+            <label>اسم السكن/الفندق<input id="hotelName" style="width:100%" placeholder="اسم السكن"></label>
+            <label>وقت الدخول<input id="checkinTime" style="width:100%" placeholder="مثال: 4:00 عصراً"></label>
+            <label>وقت المغادرة<input id="checkoutTime" style="width:100%" placeholder="مثال: 12:00 ظهراً"></label>
+            <label>رقم تواصل/واتساب<input id="contactInfo" style="width:100%" placeholder="رقم التواصل للاستفسار"></label>
+          </div>
+          <label style="display:block;margin-bottom:10px">سياسة الإلغاء
+            <textarea id="cancelPolicy" rows="2" style="width:100%" placeholder="اكتب سياسة الإلغاء هنا"></textarea></label>
+          <label style="display:block;margin-bottom:10px">طريقة الدفع (تُحفظ في متصفحك)
+            <textarea id="payInstructions" rows="3" style="width:100%"></textarea></label>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <button type="button" class="btn" id="sendPayBtn">إرسال طريقة الدفع</button>
-            <button type="button" class="btn ghost" id="sendInvoiceBtn">إرسال الفاتورة</button>
+            <button type="button" class="btn" id="sendPayBtn">إرسال التأكيد وطريقة الدفع</button>
           </div>
           <div class="msg" id="mailMsg" role="status"></div>
         </div>
@@ -496,23 +503,24 @@ syncThemeBtn();
 /* إرسال بريد الحجز للعميل */
 (function(){
   const ta=$("payInstructions");
-  try{ta.value=localStorage.getItem("travelpath-pay-instructions")||"";}catch(e){}
+  const extraIds=["hotelName","checkinTime","checkoutTime","contactInfo","cancelPolicy"];
+  try{ta.value=localStorage.getItem("travelpath-pay-instructions")||"بنكك Bankak — 1896957 — ياسين حسن احمد حامد";}catch(e){ta.value="بنكك Bankak — 1896957 — ياسين حسن احمد حامد";}
   ta.addEventListener("change",()=>{try{localStorage.setItem("travelpath-pay-instructions",ta.value);}catch(e){}});
+  extraIds.forEach(id=>{const el=$(id);try{el.value=localStorage.getItem("travelpath-"+id)||"";}catch(e){}el.addEventListener("change",()=>{try{localStorage.setItem("travelpath-"+id,el.value);}catch(e){}});});
   async function sendMail(kind){
     const row=requests.find(r=>r.id===selectedId);if(!row||!sb)return;
     const d=row.data||{};
     if(!d.email){showMsg("mailMsg","لا يوجد بريد إلكتروني لهذا العميل في الطلب.");return;}
-    const btn=$(kind==="invoice"?"sendInvoiceBtn":"sendPayBtn");
+    const btn=$("sendPayBtn");
     btn.disabled=true;const old=btn.textContent;btn.textContent="جارٍ الإرسال…";
     try{
-      const{data,error}=await sb.functions.invoke("send-booking-email",{body:{kind,requestId:row.id,requestData:d,payInstructions:ta.value.trim()}});
+      const{data,error}=await sb.functions.invoke("send-booking-email",{body:{kind,requestId:row.id,requestData:d,payInstructions:ta.value.trim(),hotelName:$("hotelName").value.trim(),checkinTime:$("checkinTime").value.trim(),checkoutTime:$("checkoutTime").value.trim(),contactInfo:$("contactInfo").value.trim(),cancelPolicy:$("cancelPolicy").value.trim()}});
       if(error||!data||!data.ok){let detail=(data&&data.error)||"";try{if(!detail&&error&&error.context)detail=(await error.context.text()).slice(0,300);}catch(_){}throw new Error(detail||(error&&error.message)||"failed");}
       showMsg("mailMsg","أُرسل البريد إلى "+d.email+" من bookings@travelpath.tech ✓","ok");
     }catch(e){showMsg("mailMsg","تعذّر الإرسال: "+e.message);}
     btn.disabled=false;btn.textContent=old;
   }
   $("sendPayBtn").addEventListener("click",()=>sendMail("payment"));
-  $("sendInvoiceBtn").addEventListener("click",()=>sendMail("invoice"));
 })();
 </script>
 </body>
