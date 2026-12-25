@@ -488,6 +488,21 @@ form.request label:has(>input[required])::before,form.request label:has(>select[
 .mobile-cta .primary{background:var(--green);color:#fff}
 .mobile-cta .ghost{border:1.5px solid var(--green);color:var(--heading)}
 .wa-float{bottom:86px}body{padding-bottom:74px}}
+
+/* إضافات اختيارية أنيقة */
+.addons{border:1px solid var(--line);border-radius:20px;padding:20px;background:linear-gradient(160deg,var(--note-bg),var(--paper))}
+.addons legend{font-size:19px;color:var(--heading)}
+.addon-toggle{display:flex;align-items:center;gap:12px;padding:14px 16px;margin:10px 0;border:1.5px solid var(--line);border-radius:16px;background:var(--paper);cursor:pointer;font-size:18px;transition:.25s}
+.addon-toggle:has(input:checked){border-color:var(--gold);background:var(--note-bg);box-shadow:0 6px 18px rgba(201,162,75,.18)}
+.addon-toggle input{appearance:none;-webkit-appearance:none;width:26px;height:26px;min-height:0;padding:0;margin:0;flex:none;border:2px solid var(--gold);border-radius:8px;background:transparent;cursor:pointer;position:relative;transition:.2s}
+.addon-toggle input:checked{background:var(--green);border-color:var(--green)}
+.addon-toggle input:checked::after{content:"";position:absolute;inset:3px 7px 6px 7px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.addon-opts{margin:4px 0 16px}
+.addon-opt{border-radius:16px;padding:14px 16px;transition:.25s}
+.addon-opt:has(input:checked){border-color:var(--green);background:var(--note-bg);box-shadow:0 6px 18px rgba(8,59,43,.12)}
+.addon-opt input{appearance:none;-webkit-appearance:none;width:20px;height:20px;min-height:0;padding:0;margin:4px 0 0;border:2px solid var(--gold);border-radius:50%;background:transparent;cursor:pointer;position:relative;flex:none}
+.addon-opt input:checked{border-color:var(--green)}
+.addon-opt input:checked::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--green)}
 </style>
 </head>
 <body>
