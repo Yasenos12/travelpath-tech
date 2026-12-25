@@ -243,7 +243,7 @@ tbody tr.selected td{background:var(--note-bg)}
     </section>
 
   </div>
-</main>
+<section class="card" style="margin-top:22px"><h2>تقييمات العملاء</h2><div id="reviewsAdmin">جارٍ التحميل…</div></section></main>
 
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -523,5 +523,14 @@ syncThemeBtn();
   $("sendPayBtn").addEventListener("click",()=>sendMail("payment"));
 })();
 </script>
-</body>
+<script>
+async function loadReviewsAdmin(){const box=document.getElementById("reviewsAdmin");if(!box||typeof sb==="undefined"||!sb)return;
+const{data,error}=await sb.from("travel_reviews").select("id,data").order("updated_at",{ascending:false});
+if(error){box.textContent="تعذر تحميل التقييمات";return;}
+if(!data.length){box.textContent="لا تقييمات بعد";return;}
+box.innerHTML=data.map(r=>{const d=r.data;return `<div style="border:1px solid #ddd;border-radius:12px;padding:12px;margin:10px 0"><b>${"★".repeat(d.rating||0)}</b> ${esc(d.name||"بدون اسم")} — ${esc(d.liked||"")}<p>${esc(d.text||"")}</p>${d.approved?"<span>منشور ✓</span>":`<button class="btn" onclick="approveReview('${r.id}')">اعتماد ونشر</button>`} <button class="btn" onclick="deleteReview('${r.id}')">حذف</button></div>`;}).join("");}
+window.approveReview=async id=>{const{data}=await sb.from("travel_reviews").select("data").eq("id",id).single();await sb.from("travel_reviews").update({data:{...data.data,approved:true}}).eq("id",id);loadReviewsAdmin();};
+window.deleteReview=async id=>{await sb.from("travel_reviews").delete().eq("id",id);loadReviewsAdmin();};
+setInterval(loadReviewsAdmin,30000);setTimeout(loadReviewsAdmin,1500);
+</script></body>
 </html>
