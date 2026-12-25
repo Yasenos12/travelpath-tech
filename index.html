@@ -809,7 +809,7 @@ const I18N_EN={
 "باقات سياحية وعمرة إلى مكة المكرمة: خيارات السكن قرب الحرم، التنقل من مطار جدة، والتنقل بين مكة والمدينة — قارن واختر ما يناسبك.":"Tourism and Umrah packages to Makkah: accommodation near the Haram, transfers from Jeddah Airport, and travel between Makkah and Madinah — compare and choose what suits you.",
 "وجهات تبدأ من مكة المكرمة":"Destinations starting from Makkah",
 "الوجهات":"Destinations","معرض الصور":"Photo Gallery","الباقات":"Packages","السكن":"Accommodation",
-"من المطار":"From the Airport","مكة – المدينة":"Makkah – Madinah","اطلب باقتك":"Request Your Package",
+"من المطار":"From the Airport","مكة – المدينة":"Makkah – Madinah","اطلب باقتك":"Request Your Package","طلب الباقة":"Request This Package",
 "✦ وجهات متعددة · نبدأ بمكة المكرمة":"✦ Multiple destinations · Starting with Makkah",
 "رحلتك إلى":"Your journey to","مكة المكرمة":"Makkah","،":",",
 "مرتّبة من المطار إلى الحرم":"arranged from the airport to the Haram",
@@ -1172,8 +1172,18 @@ function renderPackages(list){
      ${Array.isArray(p.includes)&&p.includes.length?`<ul>${p.includes.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:""}
      ${p.price?`<p class="price">${esc(p.price)}</p>`:""}
      ${p.fit?`<p class="fit"><b>${t("يناسب:")}</b> ${esc(p.fit)}</p>`:""}
+     <button type="button" class="btn pkg-request" data-pkg="${esc(p.id)}" style="margin-top:14px;width:100%">${t("طلب الباقة")}</button>
    </article>`).join("");
 }
+const PKG_SELECT={economic:"اقتصادية",family:"عائلية","near-haram":"قريبة من الحرم","umrah-transport":"عمرة شاملة النقل"};
+document.getElementById("packagesGrid").addEventListener("click",e=>{
+  const b=e.target.closest(".pkg-request");if(!b)return;
+  const sel=document.getElementById("packageSelect");
+  const val=PKG_SELECT[b.dataset.pkg];
+  if(sel&&val&&[...sel.options].some(o=>o.value===val))sel.value=val;
+  document.getElementById("request").scrollIntoView({behavior:"smooth",block:"start"});
+  setTimeout(()=>{const n=document.querySelector('#requestForm [name="name"]');if(n)n.focus({preventScroll:true});},700);
+});
 renderDestinations();
 selectDestination(selectedDestination);
 
