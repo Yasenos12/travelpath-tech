@@ -481,6 +481,13 @@ form.request label:has(>input[required])::before,form.request label:has(>select[
   .tablewrap td:first-child{font-size:18px;font-weight:700}
   .tablewrap td:first-child::before{display:none}
 }
+
+.mobile-cta{display:none}
+@media(max-width:760px){.mobile-cta{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:55;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--header-bg);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.mobile-cta a{flex:1;text-align:center;padding:13px;border-radius:14px;font-weight:700;text-decoration:none}
+.mobile-cta .primary{background:var(--green);color:#fff}
+.mobile-cta .ghost{border:1.5px solid var(--green);color:var(--heading)}
+.wa-float{bottom:86px}body{padding-bottom:74px}}
 </style>
 </head>
 <body>
@@ -578,24 +585,6 @@ form.request label:has(>input[required])::before,form.request label:has(>select[
   </div>
 </section>
 
-<section id="gallery">
-  <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">لمحات من وجهاتنا</span><h2 class="sec">معرض الصور</h2>
-    <p class="lead">صور من مكة المكرمة وجهتنا الأولى، ولمحات من وجهات تنضم تباعاً مثل تلفريك الطائف. اضغط أي صورة لتكبيرها.</p></div>
-    <div class="photo-grid" id="photoGrid">
-      <figure class="photo-item" tabindex="0" role="button" aria-label="تكبير صورة: مكة المكرمة — المسجد الحرام"><img src="assets/makkah.jpg?v=3" srcset="assets/makkah.jpg?v=3 1200w" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 360px" alt="الكعبة المشرفة والطائفون حولها في المسجد الحرام" loading="lazy"><figcaption>مكة المكرمة — المسجد الحرام</figcaption></figure>
-      <figure class="photo-item" tabindex="0" role="button" aria-label="تكبير صورة: المدينة المنورة — المسجد النبوي"><img src="assets/madinah.jpg?v=3" srcset="assets/madinah.jpg?v=3 1200w" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 360px" alt="القبة الخضراء ومآذن المسجد النبوي في المدينة المنورة" loading="lazy"><figcaption>المدينة المنورة — المسجد النبوي</figcaption></figure>
-      <figure class="photo-item" tabindex="0" role="button" aria-label="تكبير صورة: جدة — نافورة الملك فهد"><img src="assets/jeddah.jpg?v=3" srcset="assets/jeddah.jpg?v=3 1200w" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 360px" alt="نافورة الملك فهد مضيئة ليلاً على كورنيش جدة" loading="lazy"><figcaption>جدة — نافورة الملك فهد</figcaption></figure>
-      <figure class="photo-item" tabindex="0" role="button" aria-label="تكبير صورة: الرياض — برج المملكة"><img src="assets/riyadh.jpg?v=3" srcset="assets/riyadh.jpg?v=3 1200w" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 360px" alt="برج المملكة في الرياض" loading="lazy"><figcaption>الرياض — برج المملكة</figcaption></figure>
-      <figure class="photo-item" tabindex="0" role="button" aria-label="تكبير صورة: العلا — قصر الفريد في الحجر"><img src="assets/alula.jpg?v=3" srcset="assets/alula.jpg?v=3 1200w" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 360px" alt="قصر الفريد، مقبرة نبطية منحوتة في صخرة بالحجر في العلا" loading="lazy"><figcaption>العلا — قصر الفريد في الحجر</figcaption></figure>
-      <figure class="photo-item" tabindex="0" role="button" aria-label="تكبير صورة: تلفريك الهدا بالطائف — فوق الطريق الجبلي"><img src="assets/taif-cablecar-1.jpg?v=4" srcset="assets/taif-cablecar-1.jpg?v=4 1200w" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 360px" alt="عربة تلفريك الطائف الحمراء فوق جبال الهدا" loading="lazy"><figcaption>تلفريك الهدا بالطائف — فوق الطريق الجبلي</figcaption></figure>
-      <figure class="photo-item" tabindex="0" role="button" aria-label="تكبير صورة: تلفريك الهدا بالطائف — عربة حمراء فوق الوادي"><img src="assets/taif-cablecar-2.jpg?v=4" srcset="assets/taif-cablecar-2.jpg?v=4 1200w" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 360px" alt="عربة تلفريك الطائف الصفراء فوق الطريق الجبلي الأخضر" loading="lazy"><figcaption>تلفريك الهدا بالطائف — عربة حمراء فوق الوادي</figcaption></figure>
-      <figure class="photo-item" tabindex="0" role="button" aria-label="تكبير صورة: تلفريك الهدا بالطائف — إطلالة على الجبال"><img src="assets/taif-cablecar-3.jpg?v=4" srcset="assets/taif-cablecar-3.jpg?v=4 1200w" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 360px" alt="عربتا تلفريك الطائف الصفراء والزرقاء بجانب برج التلفريك" loading="lazy"><figcaption>تلفريك الهدا بالطائف — إطلالة على الجبال</figcaption></figure>
-      <figure class="photo-item" tabindex="0" role="button" aria-label="تكبير صورة: قطار الحرمين السريع"><img src="assets/haramain-train.jpg?v=3" srcset="assets/haramain-train.jpg?v=3 1200w" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 360px" alt="قطار الحرمين السريع في محطته" loading="lazy"><figcaption>قطار الحرمين السريع</figcaption></figure>
-      <figure class="photo-item" tabindex="0" role="button" aria-label="تكبير صورة: مكة المكرمة — باب الكعبة"><img src="assets/makkah-packages.jpg?v=3" srcset="assets/makkah-packages.jpg?v=3 1200w" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 360px" alt="باب الكعبة المشرفة ومقام إبراهيم في المسجد الحرام" loading="lazy"><figcaption>مكة المكرمة — باب الكعبة</figcaption></figure>
-    </div>
-  </div>
-</section>
 
 <div data-destination-content="makkah">
 <section id="packages" class="photo-sec">
@@ -652,6 +641,24 @@ form.request label:has(>input[required])::before,form.request label:has(>select[
   </div>
 </section>
 
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">لمحات من وجهاتنا</span><h2 class="sec">معرض الصور</h2>
+    <p class="lead">صور من مكة المكرمة وجهتنا الأولى، ولمحات من وجهات تنضم تباعاً مثل تلفريك الطائف. اضغط أي صورة لتكبيرها.</p></div>
+    <div class="photo-grid" id="photoGrid">
+      <figure class="photo-item" tabindex="0" role="button" aria-label="تكبير صورة: مكة المكرمة — المسجد الحرام"><img src="assets/makkah.jpg?v=3" srcset="assets/makkah.jpg?v=3 1200w" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 360px" alt="الكعبة المشرفة والطائفون حولها في المسجد الحرام" loading="lazy"><figcaption>مكة المكرمة — المسجد الحرام</figcaption></figure>
+      <figure class="photo-item" tabindex="0" role="button" aria-label="تكبير صورة: المدينة المنورة — المسجد النبوي"><img src="assets/madinah.jpg?v=3" srcset="assets/madinah.jpg?v=3 1200w" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 360px" alt="القبة الخضراء ومآذن المسجد النبوي في المدينة المنورة" loading="lazy"><figcaption>المدينة المنورة — المسجد النبوي</figcaption></figure>
+      <figure class="photo-item" tabindex="0" role="button" aria-label="تكبير صورة: جدة — نافورة الملك فهد"><img src="assets/jeddah.jpg?v=3" srcset="assets/jeddah.jpg?v=3 1200w" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 360px" alt="نافورة الملك فهد مضيئة ليلاً على كورنيش جدة" loading="lazy"><figcaption>جدة — نافورة الملك فهد</figcaption></figure>
+      <figure class="photo-item" tabindex="0" role="button" aria-label="تكبير صورة: الرياض — برج المملكة"><img src="assets/riyadh.jpg?v=3" srcset="assets/riyadh.jpg?v=3 1200w" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 360px" alt="برج المملكة في الرياض" loading="lazy"><figcaption>الرياض — برج المملكة</figcaption></figure>
+      <figure class="photo-item" tabindex="0" role="button" aria-label="تكبير صورة: العلا — قصر الفريد في الحجر"><img src="assets/alula.jpg?v=3" srcset="assets/alula.jpg?v=3 1200w" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 360px" alt="قصر الفريد، مقبرة نبطية منحوتة في صخرة بالحجر في العلا" loading="lazy"><figcaption>العلا — قصر الفريد في الحجر</figcaption></figure>
+      <figure class="photo-item" tabindex="0" role="button" aria-label="تكبير صورة: تلفريك الهدا بالطائف — فوق الطريق الجبلي"><img src="assets/taif-cablecar-1.jpg?v=4" srcset="assets/taif-cablecar-1.jpg?v=4 1200w" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 360px" alt="عربة تلفريك الطائف الحمراء فوق جبال الهدا" loading="lazy"><figcaption>تلفريك الهدا بالطائف — فوق الطريق الجبلي</figcaption></figure>
+      <figure class="photo-item" tabindex="0" role="button" aria-label="تكبير صورة: تلفريك الهدا بالطائف — عربة حمراء فوق الوادي"><img src="assets/taif-cablecar-2.jpg?v=4" srcset="assets/taif-cablecar-2.jpg?v=4 1200w" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 360px" alt="عربة تلفريك الطائف الصفراء فوق الطريق الجبلي الأخضر" loading="lazy"><figcaption>تلفريك الهدا بالطائف — عربة حمراء فوق الوادي</figcaption></figure>
+      <figure class="photo-item" tabindex="0" role="button" aria-label="تكبير صورة: تلفريك الهدا بالطائف — إطلالة على الجبال"><img src="assets/taif-cablecar-3.jpg?v=4" srcset="assets/taif-cablecar-3.jpg?v=4 1200w" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 360px" alt="عربتا تلفريك الطائف الصفراء والزرقاء بجانب برج التلفريك" loading="lazy"><figcaption>تلفريك الهدا بالطائف — إطلالة على الجبال</figcaption></figure>
+      <figure class="photo-item" tabindex="0" role="button" aria-label="تكبير صورة: قطار الحرمين السريع"><img src="assets/haramain-train.jpg?v=3" srcset="assets/haramain-train.jpg?v=3 1200w" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 360px" alt="قطار الحرمين السريع في محطته" loading="lazy"><figcaption>قطار الحرمين السريع</figcaption></figure>
+      <figure class="photo-item" tabindex="0" role="button" aria-label="تكبير صورة: مكة المكرمة — باب الكعبة"><img src="assets/makkah-packages.jpg?v=3" srcset="assets/makkah-packages.jpg?v=3 1200w" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 360px" alt="باب الكعبة المشرفة ومقام إبراهيم في المسجد الحرام" loading="lazy"><figcaption>مكة المكرمة — باب الكعبة</figcaption></figure>
+    </div>
+  </div>
+</section>
 <section id="airport">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">من المطار إلى الحرم</span><h2 class="sec">التنقل من مطار جدة إلى مكة</h2>
@@ -730,7 +737,7 @@ form.request label:has(>input[required])::before,form.request label:has(>select[
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">ابدأ رحلتك</span><h2 class="sec">اطلب باقتك</h2>
     <p class="lead">اترك بياناتك الأساسية وسنتواصل معك بخيارات مناسبة لموعدك وعددكم وميزانيتك، دون أي التزام. بريدك الإلكتروني لازم لإرسال طريقة الدفع والفاتورة بعد تأكيد الحجز.</p></div>
-    <form class="request" id="requestForm">
+    <p class="note" id="selectedPkgNote" hidden></p><p class="note">بعد الإرسال يصلك رمز متابعة فوراً، ونبحث في محركات الحجز ونعود إليك بمتوسط السعر خلال دقائق عادةً، دون أي التزام أو دفع قبل تأكيدك. بياناتك تُستخدم فقط لمعالجة طلبك والتواصل معك، وسياسة الإلغاء والاسترداد تُذكر في بريد التأكيد قبل أي دفع.</p><form class="request" id="requestForm">
       <label>الاسم الكامل<input required name="name" autocomplete="name" placeholder="مثال: محمد أحمد"></label>
       <label>رقم الجوال<input required name="contact" type="tel" autocomplete="tel" placeholder="05xxxxxxxx"></label>
       <label>البريد الإلكتروني<input required name="email" type="email" autocomplete="email" placeholder="name@mail.com"></label>
@@ -1211,15 +1218,17 @@ function renderPackages(list){
      ${Array.isArray(p.includes)&&p.includes.length?`<ul>${p.includes.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:""}
      ${p.price?`<p class="price">${esc(p.price)}</p>`:""}
      ${p.fit?`<p class="fit"><b>${t("يناسب:")}</b> ${esc(p.fit)}</p>`:""}
+     ${PKG_META[p.id]?`<p class="fit">${esc(PKG_META[p.id])}</p>`:""}
      <button type="button" class="btn pkg-request" data-pkg="${esc(p.id)}" style="margin-top:14px;width:100%">${t("طلب الباقة")}</button>
    </article>`).join("");
 }
+const PKG_META={"economic": "المسافة: العزيزية/الششة مع حافلات للحرم — النقل من المطار بالحافلة مشمول", "family": "المسافة: قريبة نسبياً من الحرم — نقل خاص من المطار مشمول", "near-haram": "المسافة: مشي قصير للحرم — استقبال ونقل خاص مشمول", "umrah-transport": "مكة والمدينة — كل النقل وقطار الحرمين مشمول"};
 const PKG_SELECT={economic:"اقتصادية",family:"عائلية","near-haram":"قريبة من الحرم","umrah-transport":"عمرة شاملة النقل"};
 document.getElementById("packagesGrid").addEventListener("click",e=>{
   const b=e.target.closest(".pkg-request");if(!b)return;
   const sel=document.getElementById("packageSelect");
   const val=PKG_SELECT[b.dataset.pkg];
-  if(sel&&val&&[...sel.options].some(o=>o.value===val))sel.value=val;
+  if(sel&&val&&[...sel.options].some(o=>o.value===val)){sel.value=val;const note=document.getElementById("selectedPkgNote");if(note){note.hidden=false;note.textContent="الباقة المختارة: "+val+" — أكمل بياناتك بالأسفل وسنبحث لك عن أفضل متوسط سعر.";}}
   document.getElementById("request").scrollIntoView({behavior:"smooth",block:"start"});
   setTimeout(()=>{const n=document.querySelector('#requestForm [name="name"]');if(n)n.focus({preventScroll:true});},700);
 });
@@ -1450,5 +1459,5 @@ var tx=null;grid.addEventListener("touchstart",function(e){tx=e.touches[0].clien
 grid.addEventListener("touchend",function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>45){go(i+(dx<0?1:-1));restart();}tx=null;},{passive:true});
 go(0);restart();})();
 </script>
-<script>document.getElementById("copyLinkBtn")?.addEventListener("click",async function(){try{await navigator.clipboard.writeText("https://travelpath.tech");this.textContent="تم النسخ ✓";}catch(e){}});</script><a class="wa-float" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" href="https://wa.me/966571073580?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20TravelPath%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A7%D8%AA%20%D9%85%D9%83%D8%A9"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></a><script>document.querySelectorAll(".tablewrap table").forEach(function(t){var heads=[].map.call(t.querySelectorAll("thead th"),function(th){return th.textContent.trim();});t.querySelectorAll("tbody tr").forEach(function(tr){[].forEach.call(tr.children,function(td,i){if(heads[i])td.setAttribute("data-label",heads[i]);});});});</script></body>
+<script>document.getElementById("copyLinkBtn")?.addEventListener("click",async function(){try{await navigator.clipboard.writeText("https://travelpath.tech");this.textContent="تم النسخ ✓";}catch(e){}});</script><a class="wa-float" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" href="https://wa.me/966571073580?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20TravelPath%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A7%D8%AA%20%D9%85%D9%83%D8%A9"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></a><script>document.querySelectorAll(".tablewrap table").forEach(function(t){var heads=[].map.call(t.querySelectorAll("thead th"),function(th){return th.textContent.trim();});t.querySelectorAll("tbody tr").forEach(function(tr){[].forEach.call(tr.children,function(td,i){if(heads[i])td.setAttribute("data-label",heads[i]);});});});</script><div class="mobile-cta"><a class="primary" href="#request">اطلب عرض سعر</a><a class="ghost" href="#track">تتبّع طلبك</a></div></body>
 </html>
