@@ -1492,6 +1492,7 @@ catch(e){msg.textContent="تعذر إرسال التقييم، حاول مرة �
 const box=document.getElementById("reviewsList");if(box&&data&&data.length){box.innerHTML=data.map(r=>{const d=r.data;return `<article class="card"><div style="color:#c9a24b;font-size:22px">${"★".repeat(d.rating||5)}${"☆".repeat(5-(d.rating||5))}</div><p>${esc(d.text||"")}</p><small>${esc(d.name||"عميل TravelPath")} — أكثر ما أعجبه: ${esc(d.liked||"")}</small></article>`;}).join("");}}catch(e){}})();
 })();
 </script><script>
+collectStatic();if(currentLang==="en")setLang("en",false);updateControls();
 document.getElementById("langBtn")?.addEventListener("click",()=>setLang(currentLang==="en"?"ar":"en"));
 document.getElementById("themeBtn")?.addEventListener("click",()=>applyTheme(currentTheme==="dark"?"light":"dark"));
 </script></body>
