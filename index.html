@@ -1300,7 +1300,7 @@ function renderPackages(list){
      ${p.price?`<p class="price">${esc(p.price)}</p>`:""}
      ${p.fit?`<p class="fit"><b>${t("يناسب:")}</b> ${esc(p.fit)}</p>`:""}
      ${PKG_META[p.id]?`<p class="fit">${esc(currentLang==="en"?(PKG_META_EN[p.id]||PKG_META[p.id]):PKG_META[p.id])}</p>`:""}
-     <button type="button" class="btn pkg-request" data-pkg="${esc(p.id)}" style="margin-top:14px;width:100%">${t("طلب الباقة")}</button>
+     <button type="button" class="btn pkg-request" data-pkg="${esc(p.id)}" style="width:100%">${t("طلب الباقة")}</button>
    </article>`).join("");
 }
 const PKG_META={"economic": "المسافة: العزيزية/الششة مع حافلات للحرم — النقل من المطار بالحافلة مشمول", "family": "المسافة: قريبة نسبياً من الحرم — نقل خاص من المطار مشمول", "near-haram": "المسافة: مشي قصير للحرم — استقبال ونقل خاص مشمول", "umrah-transport": "مكة والمدينة — كل النقل وقطار الحرمين مشمول"};
