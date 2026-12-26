@@ -1269,7 +1269,7 @@ const DEFAULT_PACKAGES=[
  {id:"economic",tag:"الأوفر",title:"الباقة الاقتصادية",
   desc:"إقامة مريحة بسعر مدروس في فنادق العزيزية أو الششة مع نقل منتظم للحرم، وحافلة من المطار.",
   includes:["سكن اقتصادي نظيف مع حافلات للحرم","نقل بالحافلة من مطار جدة","إرشاد لخطوات العمرة والزيارة"],
-  price:"تبدأ من نحو ٥٠ ر.س/ليلة في المواسم الهادئة",fit:"للمسافر المنفرد والمجموعات أصحاب الميزانية المحدودة."},
+  price:"تبدأ من نحو ٥٠ ر.س/ليلة للسكن في المواسم الهادئة",fit:"للمسافر المنفرد والمجموعات أصحاب الميزانية المحدودة."},
  {id:"family",tag:"للعائلات",title:"الباقة العائلية",
   desc:"شقة فندقية أو أجنحة واسعة قريبة نسبياً من الحرم، ونقل خاص من المطار يناسب الأطفال والأمتعة.",
   includes:["شقة/جناح عائلي بمطبخ صغير","نقل خاص من المطار إلى الفندق","خيار إضافة ليلة أو أكثر بالمدينة"],
@@ -1303,7 +1303,7 @@ function renderPackages(list){
      <button type="button" class="btn pkg-request" data-pkg="${esc(p.id)}" style="width:100%">${t("طلب الباقة")}</button>
    </article>`).join("");
 }
-const PKG_META={"economic": "المسافة: العزيزية/الششة مع حافلات للحرم — النقل من المطار بالحافلة مشمول", "family": "المسافة: قريبة نسبياً من الحرم — نقل خاص من المطار مشمول", "near-haram": "المسافة: مشي قصير للحرم — استقبال ونقل خاص مشمول", "umrah-transport": "مكة والمدينة — كل النقل وقطار الحرمين مشمول"};
+const PKG_META={"economic": "المسافة: العزيزية/الششة مع حافلات للحرم — نقل الحافلة من المطار يُضاف بنحو ٤٠ ر.س للشخص", "family": "المسافة: قريبة نسبياً من الحرم — نقل خاص من المطار مشمول", "near-haram": "المسافة: مشي قصير للحرم — استقبال ونقل خاص مشمول", "umrah-transport": "مكة والمدينة — كل النقل وقطار الحرمين مشمول"};
 const PKG_META_EN={"economic":"Distance: Al Aziziyah / Al Shisha with Haram shuttle buses — airport bus transfer included","family":"Distance: relatively close to the Haram — private airport transfer included","near-haram":"Distance: a short walk to the Haram — reception and private transfer included","umrah-transport":"Makkah and Madinah — all transfers and the Haramain Train included"};
 const PKG_SELECT={economic:"اقتصادية",family:"عائلية","near-haram":"قريبة من الحرم","umrah-transport":"عمرة شاملة النقل"};
 document.getElementById("packagesGrid").addEventListener("click",e=>{
