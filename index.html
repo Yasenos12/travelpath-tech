@@ -757,23 +757,24 @@ form.request .addon-opt input[type=radio]{width:15px!important;height:15px!impor
       <label>الاسم الكامل<input required name="name" autocomplete="name" placeholder="مثال: محمد أحمد"></label>
       <label>رقم الجوال<input required name="contact" type="tel" autocomplete="tel" placeholder="05xxxxxxxx"></label>
       <label>البريد الإلكتروني<input required name="email" type="email" autocomplete="email" placeholder="name@mail.com"></label>
-      <label>عدد الأشخاص<input type="number" name="people" min="1" max="100" value="2"></label>
+      <label>عدد الأشخاص<input type="number" name="people" min="1" max="100" value="2" required></label>
+      <label>عدد الغرف<input type="number" name="rooms" min="1" max="50" value="1" required></label>
       <label>الوجهة
         <select name="destination" id="destinationSelect"><!-- الوجهات المتاحة فقط --></select>
       </label>
       <label>نوع الباقة
         <select name="packageType" id="packageSelect">
           <option value="اقتصادية">اقتصادية</option><option value="عائلية">عائلية</option><option value="قريبة من الحرم">قريبة من الحرم</option>
-          <option value="عمرة شاملة النقل">عمرة شاملة النقل</option><option value="مكة والمدينة">مكة والمدينة</option><option value="حسب اقتراحكم">حسب اقتراحكم</option>
+          <option value="عمرة شاملة النقل">عمرة شاملة النقل</option>
         </select>
       </label>
-      <label>تاريخ الوصول التقريبي<input type="date" name="arrival"></label>
-      <label>تاريخ المغادرة التقريبي<input type="date" name="departure"></label>
+      <label>تاريخ الوصول<input type="date" name="arrival" required></label>
+      <label>تاريخ المغادرة<input type="date" name="departure" required></label>
       <fieldset class="addons full">
         <legend>إضافات اختيارية</legend>
         <label class="addon-toggle"><input type="checkbox" id="airportToggle"> أريد نقلاً من مطار جدة إلى مكة</label>
         <div class="addon-opts" id="airportOpts">
-          <label class="addon-opt"><input type="radio" name="airportMode" value="قطار الحرمين" data-price="65" data-per="شخص" checked><span><b>قطار الحرمين</b><small>من محطة المطار إلى محطة مكة، نحو ٥٤ دقيقة</small><span class="price">متوسط ٦٥ ر.س للشخص</span></span></label>
+          <label class="addon-opt"><input type="radio" name="airportMode" value="قطار الحرمين" data-price="65" data-per="شخص" checked><span><b>قطار الحرمين</b><small>من محطة المطار إلى محطة مكة، نحو ٥٤ دقيقة</small><span class="price">من ٦٥ ر.س للشخص قبل الضريبة والرسوم</span></span></label>
           <label class="addon-opt"><input type="radio" name="airportMode" value="حافلة" data-price="40" data-per="شخص"><span><b>حافلة</b><small>من المطار إلى جرول بمكة، نحو ساعتين</small><span class="price">متوسط ٤٠ ر.س للشخص</span></span></label>
           <label class="addon-opt"><input type="radio" name="airportMode" value="تاكسي / تطبيقات" data-price="235" data-per="سيارة"><span><b>تاكسي / تطبيقات</b><small>من الباب إلى الباب، ٦٠–٩٠ دقيقة</small><span class="price">متوسط ٢٣٥ ر.س للسيارة</span></span></label>
           <label class="addon-opt"><input type="radio" name="airportMode" value="نقل خاص" data-price="325" data-per="سيارة"><span><b>نقل خاص</b><small>سائق بانتظارك عند الوصول، من الباب إلى الباب</small><span class="price">متوسط ٣٢٥ ر.س للسيارة</span></span></label>
@@ -915,7 +916,7 @@ const I18N_EN={
 "متوسط ٣٥٠ ر.س للسيارة":"Average SAR 350 per car",
 "متوسط ٤٠ ر.س للشخص":"Average SAR 40 per person",
 "متوسط ٥٠٠ ر.س للسيارة":"Average SAR 500 per car",
-"متوسط ٦٥ ر.س للشخص":"Average SAR 65 per person",
+"من ٦٥ ر.س للشخص قبل الضريبة والرسوم":"Average SAR 65 per person",
 "متوسط ٧٥ ر.س للشخص":"Average SAR 75 per person",
 "متى أدفع وكيف؟":"When and how do I pay?",
 "من الباب إلى الباب، ٦٠–٩٠ دقيقة":"Door to door, 60–90 minutes",
@@ -1041,7 +1042,7 @@ const I18N_EN={
 "الوجهة":"Destination","نوع الباقة":"Package Type",
 "اقتصادية":"Economy","عائلية":"Family","قريبة من الحرم":"Near the Haram",
 "عمرة شاملة النقل":"Umrah with Transport","مكة والمدينة":"Makkah & Madinah","حسب اقتراحكم":"Your Recommendation",
-"تاريخ الوصول التقريبي":"Approx. Arrival Date","تاريخ المغادرة التقريبي":"Approx. Departure Date",
+"تاريخ الوصول التقريبي":"Approx. Arrival Date","تاريخ المغادرة":"Approx. Departure Date",
 "ملاحظات (اختياري)":"Notes (optional)","أرسل الطلب":"Send Request",
 "إضافات اختيارية":"Optional add-ons",
 "أريد نقلاً من مطار جدة إلى مكة":"I want a transfer from Jeddah Airport to Makkah",
@@ -1281,7 +1282,7 @@ const DEFAULT_PACKAGES=[
  {id:"umrah-transport",tag:"شاملة النقل",title:"عمرة شاملة النقل",
   desc:"رحلة مرتبة بالكامل: استقبال بالمطار، سكن، تنقلات، وزيارة للمدينة المنورة بقطار الحرمين.",
   includes:["نقل من المطار وإليه","سكن بمكة والمدينة","قطار الحرمين بين المدينتين","برنامج زيارات إرشادي"],
-  price:"تبدأ من نحو ٤٥٠ ر.س للشخص شاملة النقل وقطار الحرمين في المواسم الهادئة",fit:"لمن يزور أول مرة ويريد رحلة جاهزة دون ترتيبات."}
+  price:"تبدأ من نحو ٤٥٠ ر.س للشخص لرحلة قصيرة (٣ ليالٍ بمكة وليلتان بالمدينة) شاملة النقل وقطار الحرمين في المواسم الهادئة",fit:"لمن يزور أول مرة ويريد رحلة جاهزة دون ترتيبات."}
 ];
 let currentPackages=DEFAULT_PACKAGES;
 const PKG_ICONS={
@@ -1303,7 +1304,7 @@ function renderPackages(list){
      <button type="button" class="btn pkg-request" data-pkg="${esc(p.id)}" style="width:100%">${t("طلب الباقة")}</button>
    </article>`).join("");
 }
-const PKG_META={"economic": "المسافة: العزيزية/الششة مع حافلات للحرم — نقل الحافلة من المطار يُضاف بنحو ٤٠ ر.س للشخص", "family": "المسافة: قريبة نسبياً من الحرم — نقل خاص من المطار مشمول", "near-haram": "المسافة: مشي قصير للحرم — استقبال ونقل خاص مشمول", "umrah-transport": "مكة والمدينة — كل النقل وقطار الحرمين مشمول"};
+const PKG_META={"economic": "المسافة: العزيزية/الششة مع حافلات للحرم — نقل الحافلة من المطار يُضاف بنحو ٤٠ ر.س للشخص", "family": "المسافة: قريبة نسبياً من الحرم — نقل خاص من المطار يُضاف بنحو ٣٢٥ ر.س للسيارة", "near-haram": "المسافة: مشي قصير للحرم — استقبال ونقل خاص يُضاف بنحو ٣٢٥ ر.س للسيارة", "umrah-transport": "مكة والمدينة — كل النقل وقطار الحرمين مشمول"};
 const PKG_META_EN={"economic":"Distance: Al Aziziyah / Al Shisha with Haram shuttle buses — airport bus transfer included","family":"Distance: relatively close to the Haram — private airport transfer included","near-haram":"Distance: a short walk to the Haram — reception and private transfer included","umrah-transport":"Makkah and Madinah — all transfers and the Haramain Train included"};
 const PKG_SELECT={economic:"اقتصادية",family:"عائلية","near-haram":"قريبة من الحرم","umrah-transport":"عمرة شاملة النقل"};
 document.getElementById("packagesGrid").addEventListener("click",e=>{
@@ -1457,11 +1458,12 @@ document.getElementById("requestForm").addEventListener("submit",async ev=>{
   ev.preventDefault();
   const f=new FormData(ev.target),msg=document.getElementById("formMsg"),btn=document.getElementById("submitBtn");
   const payload={name:String(f.get("name")||"").trim(),contact:String(f.get("contact")||"").trim(),email:String(f.get("email")||"").trim(),
-    people:Number(f.get("people"))||null,destination:String(f.get("destination")||selectedDestination),
+    people:Number(f.get("people"))||null,rooms:Number(f.get("rooms"))||1,destination:String(f.get("destination")||selectedDestination),
     destinationName:(DESTINATIONS.find(d=>d.id===(f.get("destination")||selectedDestination))||{}).name||"",packageType:String(f.get("packageType")||""),
     arrival:f.get("arrival")||null,departure:f.get("departure")||null,
     notes:String(f.get("notes")||"").trim()||null,addons:{airport:selectedAddon("airportToggle","airportMode"),tour:selectedAddon("tourToggle","tourMode")},source:"travelpath.tech",
     status:"submitted",submittedAt:new Date().toISOString(),result:null};
+  if(payload.arrival&&payload.departure&&payload.departure<=payload.arrival){msg.textContent=t("تاريخ المغادرة يجب أن يكون بعد تاريخ الوصول.");msg.style.display="block";return;}
   msg.className="";msg.style.display="none";lastFormMsg=null;btn.disabled=true;btn.textContent=t("جارٍ الإرسال…");
   let ok=false,code="";
   if(sb){
